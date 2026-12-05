@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>النمذجة التصورية للبيانات ونظم المعلومات (MERISE) — دليل تفاعلي ثنائي اللغة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style palette & surface tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts (Arabic-first with Public Sans & IBM Plex Mono fallback) */
+      --font-headline: 'Noto Sans Arabic', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans Arabic', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape (Handbook: strictly square) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-error-rule: 5px solid var(--error);
+      --inset-positive-rule: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* 2. Shared semantic & scale tokens */
+      --positive: #00703c;
+      --positive-bg: #e7f3ec;
+      --warning: #944600;
+      --warning-bg: #fff4e5;
+      --error-bg: #fbeae7;
+      --focus: #ffdd00;
+
+      /* Narrative type scale tuned for Arabic legibility */
+      --display-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Index Header (Handbook Treatment 1) */
+    .masthead {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) 0 var(--space-lg);
+    }
+
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .fr-term {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      color: var(--tertiary);
+      font-weight: 600;
+      padding: 0 var(--space-xs);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      display: inline-block;
+      margin-inline: var(--space-xs);
+    }
+
+    body.hide-fr .fr-term {
+      display: none;
+    }
+
+    .hero-block {
+      padding: var(--space-xl) 0 var(--space-lg) 0;
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    .hero-block h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .hero-lede {
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Status Tags (Handbook) */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .status-tag--positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .status-tag--warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Square Step Badges (Handbook Treatment 1) */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+    }
+
+    /* Inset Blue Rule (Handbook Treatment 2) */
+    .inset {
+      border-inline-start: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .inset--positive {
+      border-inline-start: var(--inset-positive-rule);
+      background: var(--positive-bg);
+    }
+
+    .inset--error {
+      border-inline-start: var(--inset-error-rule);
+      background: var(--error-bg);
+    }
+
+    .inset-title {
+      font-weight: 800;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    /* Grounded Action Buttons (Handbook Treatment 3) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+
+    .button:hover {
+      background: var(--tertiary);
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .button--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Yellow Focus (Handbook Treatment 4) */
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    a:visited {
+      color: var(--secondary);
+    }
+
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Sidebar Index */
+    .sidebar-index {
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-md);
+      background: var(--background);
+    }
+
+    .sidebar-title {
+      font-weight: 800;
+      font-size: var(--body-size);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .progress-summary {
+      background: var(--surface-container-low);
+      border-inline-start: var(--inset-rule);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .progress-num {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      display: block;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container-low);
+      text-decoration: underline;
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    .toc-done {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .mobile-jump {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-inline-start: var(--inset-rule);
+    }
+
+    /* Main Narrative Column */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .chapter {
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--on-surface);
+    }
+
+    .chapter-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .chapter-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .chapter-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--body-size);
+    }
+
+    .chapter-body p {
+      max-width: 68ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: var(--space-xl) 0 var(--space-sm) 0;
+      line-height: 1.3;
+    }
+
+    /* Key figures row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .kpi-tile {
+      border-inline-start: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      display: block;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      display: block;
+      margin: var(--space-xs) 0;
+    }
+
+    .kpi-desc {
+      font-size: 0.9375rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Tables (Handbook: hairline under rows, bold header, no vertical lines) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.975rem;
+    }
+
+    th {
+      font-weight: 800;
+      border-bottom: 2px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      vertical-align: bottom;
+    }
+
+    td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+
+    .num-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Workspace Panels */
+    .lab-panel {
+      border-top: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .lab-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+
+    .diagram-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      overflow-x: auto;
+    }
+
+    .diagram-stage svg {
+      display: block;
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    /* Form Controls (Handbook: 2px outline, label above, hint below) */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .field-input,
+    .field-select {
+      min-height: 44px;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    .field-select {
+      padding-inline-end: var(--space-xl);
+    }
+
+    /* Details / Collapsible Exercise Drawers */
+    details.ex-drawer {
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    details.ex-drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-sm);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+
+    details.ex-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.ex-drawer summary:hover {
+      background: var(--surface-container-low);
+    }
+
+    details.ex-drawer[open] summary {
+      background: var(--surface-container-low);
+      border-inline-start: var(--inset-rule);
+    }
+
+    .drawer-content {
+      padding: var(--space-md);
+      background: var(--background);
+      border-inline-start: 2px solid var(--outline-variant);
+      margin: 0 0 var(--space-md) var(--space-sm);
+    }
+
+    /* Relational MLD pill/table blocks */
+    .mld-schema-line {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      background: var(--background);
+      border-inline-start: var(--inset-rule);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-xs) 0;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+    }
+
+    .pk {
+      text-decoration: underline;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .fk {
+      color: var(--data-2);
+      font-weight: 700;
+    }
+
+    /* Chapter completion bar */
+    .chapter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Quiz Options */
+    .quiz-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0;
+    }
+
+    .quiz-opt {
+      justify-content: flex-start;
+      text-align: start;
+      font-weight: 600;
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 2px solid var(--positive);
+      box-shadow: none;
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 2px solid var(--error);
+      box-shadow: none;
+    }
+
+    /* Source Footer */
+    .sources-footer {
+      margin-top: var(--space-2xl);
+      padding: var(--space-lg) 0;
+      border-top: 3px solid var(--primary);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      aside.sidebar-index {
+        display: none;
+      }
+      .mobile-jump {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead, .page-grid {
+        padding: var(--space-md);
+      }
+      .lab-panel {
+        padding: var(--space-md);
+      }
+      .chapter-head {
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="index-header">
+      <span>دليل دراسي تفاعلي خطوة بخطوة • ثنائي اللغة (العربية والفرنسية)</span>
+      <span>مدخل إلى نظم المعلومات <bdi dir="ltr">SI &amp; MERISE</bdi></span>
+    </div>
+
+    <div class="hero-block">
+      <h1>النمذجة التصورية للبيانات ونظم المعلومات <bdi dir="ltr" class="fr-term">MCD · MLD · DFD · MERISE</bdi></h1>
+      <p class="hero-lede">
+        مرجع تفاعلي متدرّج يشرح مفاهيم نظم المعلومات ومنهجية <bdi dir="ltr">MERISE</bdi> من بنية المؤسسة وتدفقات المعلومات (<bdi dir="ltr">DFD</bdi>) إلى بناء النموذج التصوري (<bdi dir="ltr">MCD</bdi>)، التحقق عبر الصيغ النظامية (<bdi dir="ltr">1FN / 2FN / 3FN</bdi>)، التحويل إلى النموذج المنطقي (<bdi dir="ltr">MLD</bdi>)، ونمذجة المعالجات (<bdi dir="ltr">MCT / MOT</bdi>) مع حلول تفاعلية لجميع تمارين الأعمال الموجهة (<bdi dir="ltr">TD 1–4</bdi>).
+      </p>
+
+      <div class="toolbar-row">
+        <button type="button" class="button" id="btn-toggle-fr" onclick="toggleFrenchTerms()">
+          إخفاء المصطلحات الفرنسية المدمجة
+        </button>
+        <button type="button" class="button button--secondary" id="btn-reset-progress" onclick="handleResetProgress(this)">
+          إعادة تعيين التقدم
+        </button>
+        <span class="status-tag" id="header-progress-badge">التقدم: 0 / 8 فصول</span>
+      </div>
+
+      <div class="mobile-jump">
+        <label for="mobile-chapter-select" class="field-label">الانتقال السريع إلى فصل:</label>
+        <select id="mobile-chapter-select" class="field-select" onchange="jumpToChapter(this.value)">
+          <option value="">اختر الفصـل...</option>
+          <option value="#ch-1">01 — المؤسسة والنظام والبنية</option>
+          <option value="#ch-2">02 — مخطط تدفق المعلومات (DFD)</option>
+          <option value="#ch-3">03 — منهجية MERISE والترميز</option>
+          <option value="#ch-4">04 — النموذج التصوري للبيانات (MCD)</option>
+          <option value="#ch-5">05 — الصيغ النظامية (1FN, 2FN, 3FN)</option>
+          <option value="#ch-6">06 — التحويل إلى MLD العلائقي</option>
+          <option value="#ch-7">07 — نمذجة المعالجات (MCT &amp; MOT)</option>
+          <option value="#ch-8">08 — دراسة حالة CHOLUX والاختبار</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-grid">
+    <aside class="sidebar-index" aria-label="فهرس الفصول">
+      <h2 class="sidebar-title">مسار التعلم (8 مراحل)</h2>
+      <div class="progress-summary">
+        <span class="kpi-label">الفصول المنجزة</span>
+        <span class="progress-num" id="sidebar-progress-text">0 / 8</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebar-progress-bar"></div>
+        </div>
+      </div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#ch-1"><span><span class="toc-num">01</span> المؤسسة ونظامها</span><span class="toc-done" id="done-1" hidden>تم</span></a></li>
+        <li><a class="toc-link" href="#ch-2"><span><span class="toc-num">02</span> مخطط التدفق DFD</span><span class="toc-done" id="done-2" hidden>تم</span></a></li>
+        <li><a class="toc-link" href="#ch-3"><span><span class="toc-num">03</span> منهجية MERISE</span><span class="toc-done" id="done-3" hidden>تم</span></a></li>
+        <li><a class="toc-link" href="#ch-4"><span><span class="toc-num">04</span> النموذج التصوري MCD</span><span class="toc-done" id="done-4" hidden>تم</span></a></li>
+        <li><a class="toc-link" href="#ch-5"><span><span class="toc-num">05</span> الصيغ النظامية 1–3FN</span><span class="toc-done" id="done-5" hidden>تم</span></a></li>
+        <li><a class="toc-link" href="#ch-6"><span><span class="toc-num">06</span> النموذج المنطقي MLD</span><span class="toc-done" id="done-6" hidden>تم</span></a></li>
+        <li><a class="toc-link" href="#ch-7"><span><span class="toc-num">07</span> المعالجات MCT و MOT</span><span class="toc-done" id="done-7" hidden>تم</span></a></li>
+        <li><a class="toc-link" href="#ch-8"><span><span class="toc-num">08</span> حالة CHOLUX والاختبار</span><span class="toc-done" id="done-8" hidden>تم</span></a></li>
+      </ul>
+    </aside>
+
+    <main class="main-column">
+
+      <!-- CHAPTER 1 -->
+      <section class="chapter" id="ch-1">
+        <div class="chapter-head">
+          <span class="step-badge">1</span>
+          <div>
+            <h2>المؤسسة كنظام، وظائفها وهياكلها التنظيمية <bdi dir="ltr" class="fr-term">L'entreprise, ses fonctions et structures</bdi></h2>
+            <p class="chapter-sub">تغطي محاور الفصل الأول وتمارين <bdi dir="ltr">Fiche TD N°1 &amp; N°2</bdi></p>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <p>
+            قبل نمذجة أي قاعدة بيانات، يجب فهم المؤسسة التي يخدمها نظام المعلومات. تنتج المؤسسة نوعين من المخرجات: <strong>سلعاً مادية</strong> <bdi dir="ltr" class="fr-term">Biens matériels</bdi> ملموسة (كالسيارة، الحاسوب، والأحذية)، و<strong>خدمات غير مادية</strong> <bdi dir="ltr" class="fr-term">Services immatériels</bdi> (كخدمات البلدية، الحصص الرياضية، والتوصيل بالإنترنت). وتُصنّف المؤسسات حسب قطاع نشاطها إلى مؤسسات <strong>صناعية</strong>، <strong>تجارية</strong>، أو <strong>مقدّمة خدمات</strong> <bdi dir="ltr" class="fr-term">Prestataires de services</bdi>.
+          </p>
+
+          <h3>المقاربة النسقية للمؤسسة <bdi dir="ltr" class="fr-term">L'approche systémique de l'entreprise</bdi></h3>
+          <p>
+            تنظر هذه المقاربة إلى المؤسسة بوصفها نظاماً واحداً يتكون من ثلاثة أنظمة فرعية مترابطة، ويُعد نظام المعلومات حلقة الوصل التي تجمع وتخزّن وتعالج وتنقل المعلومات بين مستوى القرار ومستوى التنفيذ والعالم الخارجي.
+          </p>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">مختبر تفاعلي: الأنظمة الفرعية الثلاثة للمؤسسة (SD / SI / SO)</h4>
+              <span class="status-tag">انقر على كل نظام فرعي</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary button--active" id="sys-btn-sd" onclick="selectSubsystem('sd')">نظام القيادة <bdi dir="ltr">(SD)</bdi></button>
+              <button type="button" class="button button--secondary" id="sys-btn-si" onclick="selectSubsystem('si')">نظام المعلومات <bdi dir="ltr">(SI)</bdi></button>
+              <button type="button" class="button button--secondary" id="sys-btn-so" onclick="selectSubsystem('so')">النظام التشغيلي <bdi dir="ltr">(SO)</bdi></button>
+            </div>
+            <div class="diagram-stage" id="sys-diagram-stage">
+              <svg viewBox="0 0 720 290" aria-label="هرم الأنظمة الفرعية للمؤسسة SD و SI و SO">
+                <defs>
+                  <marker id="arr-sys" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+                  </marker>
+                </defs>
+                <!-- Environment -->
+                <rect x="20" y="30" width="120" height="230" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2" />
+                <text x="80" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">المحيط الخارجي</text>
+                <text x="80" y="160" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">Environnement</text>
+
+                <!-- Pyramid layers -->
+                <polygon id="poly-sd" points="390,25 305,100 475,100" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" style="cursor:pointer" onclick="selectSubsystem('sd')" />
+                <text x="390" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-primary)" style="pointer-events:none">SD (القيادة)</text>
+
+                <polygon id="poly-si" points="305,100 475,100 535,180 245,180" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" style="cursor:pointer" onclick="selectSubsystem('si')" />
+                <text x="390" y="145" text-anchor="middle" font-size="15" font-weight="800" fill="var(--on-primary-container)" style="pointer-events:none">SI (نظام المعلومات)</text>
+
+                <polygon id="poly-so" points="245,180 535,180 600,265 180,265" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" style="cursor:pointer" onclick="selectSubsystem('so')" />
+                <text x="390" y="228" text-anchor="middle" font-size="15" font-weight="800" fill="var(--on-surface)" style="pointer-events:none">SO (النظام التشغيلي)</text>
+
+                <!-- Flows -->
+                <line x1="140" y1="140" x2="270" y2="140" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arr-sys)" />
+                <line x1="270" y1="155" x2="140" y2="155" stroke="var(--on-surface)" stroke-width="2" marker-end="url(#arr-sys)" />
+                <text x="205" y="130" text-anchor="middle" font-size="11" fill="var(--tertiary)" font-weight="700">تدفقات خارجية</text>
+
+                <line x1="140" y1="225" x2="208" y2="225" stroke="var(--data-2)" stroke-width="2" marker-end="url(#arr-sys)" />
+                <text x="174" y="213" text-anchor="middle" font-size="11" fill="var(--data-2)" font-weight="700">مواد أولية</text>
+
+                <line x1="572" y1="225" x2="690" y2="225" stroke="var(--data-3)" stroke-width="2" marker-end="url(#arr-sys)" />
+                <text x="635" y="213" text-anchor="middle" font-size="11" fill="var(--data-3)" font-weight="700">منتجات وخدمات</text>
+
+                <!-- Vertical internal arrows -->
+                <line x1="365" y1="100" x2="365" y2="122" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arr-sys)" />
+                <line x1="415" y1="122" x2="415" y2="100" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arr-sys)" />
+                <line x1="365" y1="180" x2="365" y2="202" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arr-sys)" />
+                <line x1="415" y1="202" x2="415" y2="180" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arr-sys)" />
+              </svg>
+            </div>
+            <div class="inset" id="sys-detail-box">
+              <p class="inset-title">نظام القيادة أو القرار <bdi dir="ltr">(SD — Système de Décision / Pilotage)</bdi></p>
+              <p>يحدّد الأهداف والاستراتيجيات، يصدر القرارات والأوامر نحو النظام التشغيلي عبر نظام المعلومات، ويراقب مدى تحقق النتائج. مثال في شركة CHOLUX: تحديد أهداف المبيعات أو الموافقة على اتفاقيات العملاء الكبرى.</p>
+            </div>
+          </div>
+
+          <h3>الوظائف الست للمؤسسة والتمارين التطبيقية <bdi dir="ltr" class="fr-term">TD N°1 (Ex 1–4)</bdi></h3>
+          <p>
+            تنقسم أنشطة أي مؤسسة صناعية أو تجارية إلى <strong>6 وظائف رئيسية</strong>: وظيفة المشتريات <bdi dir="ltr" class="fr-term">Achats</bdi>، الإنتاج <bdi dir="ltr" class="fr-term">Production</bdi>، التجارة والمبيعات <bdi dir="ltr" class="fr-term">Commercial</bdi>، المحاسبة والمالية <bdi dir="ltr" class="fr-term">Comptabilité &amp; Finances</bdi>، الموارد البشرية <bdi dir="ltr" class="fr-term">GRH</bdi>، والإدارة العامة <bdi dir="ltr" class="fr-term">Direction</bdi>.
+          </p>
+
+          <!-- Interactive TD 1 Ex 2 Classifier -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">تطبيق تفاعلي: تصنيف المؤسسات (<bdi dir="ltr">Fiche TD N°1 — Exercice 02</bdi>)</h4>
+              <span class="status-tag" id="td1-score-tag">0 / 7 مصنّفة</span>
+            </div>
+            <p>اختر قطاع النشاط ونوع الإنتاج لكل مؤسسة ثم تحقق من إجابتك:</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المؤسسة <bdi dir="ltr">(Entreprise)</bdi></th>
+                    <th>قطاع النشاط <bdi dir="ltr">(Secteur d'activité)</bdi></th>
+                    <th>نوع الإنتاج <bdi dir="ltr">(Type de production)</bdi></th>
+                    <th>النتيجة</th>
+                  </tr>
+                </thead>
+                <tbody id="td1-ex2-body"></tbody>
+              </table>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="button" onclick="checkTD1Ex2()">تحقق من التصنيف</button>
+              <button type="button" class="button button--secondary" onclick="fillTD1Ex2Solutions()">إظهار الحل النموذجي</button>
+            </div>
+          </div>
+
+          <!-- TD 1 Ex 1, 3, 4 Collapsible Solutions -->
+          <details class="ex-drawer">
+            <summary>حل التمرين 01 و03 و04 من <bdi dir="ltr">Fiche TD N°1</bdi> (عائلة ماي + توزيع المهام والخدمات على الوظائف الست)</summary>
+            <div class="drawer-content">
+              <p><strong>التمرين 01 (عائلة ماي — السلع والخدمات):</strong></p>
+              <ul>
+                <li><strong>السلع المادية <bdi dir="ltr">(Biens matériels)</bdi>:</strong> السيارة (<bdi dir="ltr">Voiture</bdi> من مصنع بيجو)، الحاسوب المحمول (<bdi dir="ltr">Ordinateur portable</bdi>).</li>
+                <li><strong>الخدمات غير المادية <bdi dir="ltr">(Services immatériels)</bdi>:</strong> خدمات البلدية (<bdi dir="ltr">Services de mairie</bdi>)، حصص التدريب الرياضي (<bdi dir="ltr">Séances de sport</bdi>)، الدروس (<bdi dir="ltr">Cours</bdi>)، الاتصال بالإنترنت (<bdi dir="ltr">Connexion internet</bdi>).</li>
+              </ul>
+              <p><strong>التمرين 03 (ربط المهام بالمصالح والوظائف):</strong></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>المهمة <bdi dir="ltr">(Tâche)</bdi></th>
+                      <th>المصلحة <bdi dir="ltr">(Service)</bdi></th>
+                      <th>الوظيفة <bdi dir="ltr">(Fonction)</bdi></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>تسديد فاتورة لمورد <bdi dir="ltr">Payer une facture</bdi></td><td>مصلحة المحاسبة والخزينة</td><td>المحاسبة والمالية <bdi dir="ltr">Comptabilité &amp; Finances</bdi></td></tr>
+                    <tr><td>إصدار طلب شراء بضائع <bdi dir="ltr">Passer commande</bdi></td><td>مصلحة المشتريات <bdi dir="ltr">Service des achats</bdi></td><td>المشتريات <bdi dir="ltr">Achats</bdi></td></tr>
+                    <tr><td>تصنيع المنتجات <bdi dir="ltr">Fabriquer des produits</bdi></td><td>ورشة الإنتاج <bdi dir="ltr">Atelier de production</bdi></td><td>الإنتاج <bdi dir="ltr">Production</bdi></td></tr>
+                    <tr><td>صيانة الآلات <bdi dir="ltr">Entretenir des machines</bdi></td><td>مصلحة الصيانة <bdi dir="ltr">Service maintenance</bdi></td><td>الإنتاج <bdi dir="ltr">Production</bdi></td></tr>
+                    <tr><td>توظيف محاسب <bdi dir="ltr">Embaucher un comptable</bdi></td><td>مصلحة المستخدمين <bdi dir="ltr">Service du personnel</bdi></td><td>الموارد البشرية <bdi dir="ltr">GRH</bdi></td></tr>
+                    <tr><td>زيارة الزبائن وبيع المنتجات</td><td>مصلحة المبيعات / التجارية</td><td>التجارية <bdi dir="ltr">Commercial</bdi></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>التمرين 04 (تصنيف المسؤولين والمصالح حسب الوظائف الست):</strong></p>
+              <ul>
+                <li><strong>الإدارة <bdi dir="ltr">Direction</bdi>:</strong> المدير العام (<bdi dir="ltr">Directeur général</bdi>)، أمانة المديرية (<bdi dir="ltr">Secrétariat de direction</bdi>).</li>
+                <li><strong>المشتريات <bdi dir="ltr">Achats</bdi>:</strong> مسؤول المشتريات (<bdi dir="ltr">Responsable des achats</bdi>)، مصلحة استلام المواد الأولية (<bdi dir="ltr">Réception MP</bdi>).</li>
+                <li><strong>الإنتاج <bdi dir="ltr">Production</bdi>:</strong> مدير المصنع (<bdi dir="ltr">Directeur de l'usine</bdi>)، مكتب البحوث التطبيقية (<bdi dir="ltr">Recherches appliquées</bdi>)، مصلحة الجدولة (<bdi dir="ltr">Ordonnancement</bdi>)، مصلحة المناهج (<bdi dir="ltr">Méthodes</bdi>)، ورشة الإنتاج (<bdi dir="ltr">Atelier de production</bdi>).</li>
+                <li><strong>التجارية <bdi dir="ltr">Commercial</bdi>:</strong> المدير التجاري (<bdi dir="ltr">Directeur commercial</bdi>)، مصلحة التنقيب والإشهار (<bdi dir="ltr">Prospection &amp; publicité</bdi>)، مصلحة ما بعد البيع (<bdi dir="ltr">Service après-vente</bdi>).</li>
+                <li><strong>المحاسبة والمالية <bdi dir="ltr">Comptabilité &amp; Finances</bdi>:</strong> المدير المحاسبي والمالي (<bdi dir="ltr">Directeur comptable et financier</bdi>)، محاسبة الزبائن، محاسبة الموردين، مصلحة الخزينة (<bdi dir="ltr">Trésorerie</bdi>).</li>
+                <li><strong>الموارد البشرية <bdi dir="ltr">GRH</bdi>:</strong> مدير المستخدمين (<bdi dir="ltr">Directeur de personnel</bdi>)، مصلحة التكوين (<bdi dir="ltr">Formation</bdi>)، مصلحة الأجور (<bdi dir="ltr">Service de la paie</bdi>).</li>
+              </ul>
+            </div>
+          </details>
+
+          <h3>الهياكل التنظيمية للمؤسسة <bdi dir="ltr" class="fr-term">TD N°2: RIVAL, DUVAL &amp; Structures</bdi></h3>
+          <p>
+            تُظهر التمارين العملية في <bdi dir="ltr">Fiche TD N°2</bdi> كيف يختلف الهيكل التنظيمي (<bdi dir="ltr">Organigramme</bdi>) باختلاف حجم المؤسسة وتوزّعها الجغرافي: من الهيكل الوظيفي والهرمي إلى الهيكل الهرمي-الوظيفي (<bdi dir="ltr">Staff &amp; Line</bdi>) والهيكل التقسيمي (<bdi dir="ltr">Divisionnelle</bdi>).
+          </p>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">الهيكل التنظيمي التفاعلي لشركة <bdi dir="ltr">RIVAL</bdi> (<bdi dir="ltr">TD N°2 — Exercice 01</bdi>)</h4>
+              <span class="status-tag status-tag--positive">العدد الإجمالي: 53 موظفاً</span>
+            </div>
+            <p>انقر على أي إدارة في مخطط شركة <bdi dir="ltr">RIVAL</bdi> لعرض تفاصيل المسؤولين وعدد العمال:</p>
+            <div class="diagram-stage">
+              <svg viewBox="0 0 740 270" aria-label="الهيكل التنظيمي لشركة RIVAL">
+                <!-- Direction -->
+                <rect x="275" y="15" width="190" height="44" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" style="cursor:pointer" onclick="selectRivalNode('dir')" />
+                <text x="370" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-primary)" style="pointer-events:none">المدير: R. MESSAFER</text>
+                <text x="370" y="51" text-anchor="middle" font-size="11" fill="var(--primary-container)" style="pointer-events:none">+ المساعدة A. SAYEM (2)</text>
+
+                <!-- Connecting lines -->
+                <line x1="370" y1="59" x2="370" y2="85" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="125" y1="85" x2="615" y2="85" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="125" y1="85" x2="125" y2="108" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="370" y1="85" x2="370" y2="108" stroke="var(--on-surface)" stroke-width="2" />
+                <line x1="615" y1="85" x2="615" y2="108" stroke="var(--on-surface)" stroke-width="2" />
+
+                <!-- Service Commercial -->
+                <rect x="35" y="108" width="180" height="44" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" style="cursor:pointer" onclick="selectRivalNode('com')" />
+                <text x="125" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-primary-container)" style="pointer-events:none">المصلحة التجارية (12)</text>
+                <text x="125" y="144" text-anchor="middle" font-size="11" fill="var(--on-primary-container)" style="pointer-events:none">M. MOKADEM</text>
+
+                <!-- Sub commercial -->
+                <line x1="125" y1="152" x2="125" y2="170" stroke="var(--on-surface)" stroke-width="1.5" />
+                <line x1="65" y1="170" x2="185" y2="170" stroke="var(--on-surface)" stroke-width="1.5" />
+                <rect x="15" y="178" width="100" height="58" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2" style="cursor:pointer" onclick="selectRivalNode('com')" />
+                <text x="65" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">المبيعات (7)</text>
+                <text x="65" y="214" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">S. HACINI + 6</text>
+                <rect x="135" y="178" width="100" height="58" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2" style="cursor:pointer" onclick="selectRivalNode('com')" />
+                <text x="185" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">المشتريات (4)</text>
+                <text x="185" y="214" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">M. MENAD + 3</text>
+
+                <!-- Service Administratif -->
+                <rect x="280" y="108" width="180" height="44" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" style="cursor:pointer" onclick="selectRivalNode('adm')" />
+                <text x="370" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-primary-container)" style="pointer-events:none">المصلحة الإدارية (9)</text>
+                <text x="370" y="144" text-anchor="middle" font-size="11" fill="var(--on-primary-container)" style="pointer-events:none">H. LARBI</text>
+
+                <line x1="370" y1="152" x2="370" y2="170" stroke="var(--on-surface)" stroke-width="1.5" />
+                <line x1="310" y1="170" x2="430" y2="170" stroke="var(--on-surface)" stroke-width="1.5" />
+                <rect x="260" y="178" width="100" height="58" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2" style="cursor:pointer" onclick="selectRivalNode('adm')" />
+                <text x="310" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">المحاسبة (3)</text>
+                <text x="310" y="214" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">S. AMMAR + 2</text>
+                <rect x="380" y="178" width="100" height="58" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2" style="cursor:pointer" onclick="selectRivalNode('adm')" />
+                <text x="430" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">المستخدمون (5)</text>
+                <text x="430" y="214" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">N. ZAHAF + 4</text>
+
+                <!-- Service Technique -->
+                <rect x="525" y="108" width="180" height="44" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" style="cursor:pointer" onclick="selectRivalNode('tech')" />
+                <text x="615" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-primary-container)" style="pointer-events:none">المصلحة التقنية (30)</text>
+                <text x="615" y="144" text-anchor="middle" font-size="11" fill="var(--on-primary-container)" style="pointer-events:none">O. EDDIR</text>
+
+                <line x1="615" y1="152" x2="615" y2="178" stroke="var(--on-surface)" stroke-width="1.5" />
+                <rect x="525" y="178" width="180" height="58" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="2" style="cursor:pointer" onclick="selectRivalNode('tech')" />
+                <text x="615" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">3 رؤساء فرق + 26 عاملاً</text>
+                <text x="615" y="216" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">المجموع: 1 + 3 + 26 = 30</text>
+              </svg>
+            </div>
+            <div class="inset" id="rival-detail-box">
+              <p class="inset-title">حساب عدد العاملين الإجمالي في شركة RIVAL</p>
+              <p><bdi dir="ltr">Direction (2) + Commercial (1 + 7 + 4 = 12) + Administratif (1 + 3 + 5 = 9) + Technique (1 + 3 + 26 = 30) = 53 personnes</bdi>. انقر على أي مصلحة في المخطط لعرض تفصيل أفرادها.</p>
+            </div>
+          </div>
+
+          <details class="ex-drawer">
+            <summary>حل التمرين 02 و03 من <bdi dir="ltr">Fiche TD N°2</bdi> (تحسين الهيكل الوظيفي + هيكل شركة <bdi dir="ltr">DUVAL</bdi>)</summary>
+            <div class="drawer-content">
+              <p><strong>التمرين 02 (تطور الهيكل التنظيمي):</strong></p>
+              <ul>
+                <li><strong>1) نوع الهيكل الأولي:</strong> هيكل وظيفي (<bdi dir="ltr">Structure fonctionnelle</bdi>) أو هرمي ذو تعدد في الأوامر؛ عيبه الرئيسي هو <strong>تعدد مصادر الأوامر</strong> (<bdi dir="ltr">Pluralité de commandement / Absence d'unité de commandement</bdi>) مما يسبب تضارباً في التوجيهات وصعوبة تحديد المسؤولية.</li>
+                <li><strong>2) التحسين المقترح:</strong> إعادة تطبيق مبدأ <strong>وحدة الأمر</strong> (<bdi dir="ltr">Unité de commandement</bdi> — كل مرؤوس يتلقى أوامره من رئيس واحد فقط) ليصبح هيكلاً هرمياً (<bdi dir="ltr">Structure hiérarchique</bdi>).</li>
+                <li><strong>3) إضافة مصلحة الأركان <bdi dir="ltr">(État-major)</bdi>:</strong> تُربط المصلحة الاستشارية بخط متقطع (<bdi dir="ltr">Liaison de conseil / fonctionnelle</bdi>) بجانب مدير المصلحة التقنية دون سلطة أمرية مباشرة، ليصبح الهيكل <strong>هرمياً-وظيفياً (<bdi dir="ltr">Structure hiérarchico-fonctionnelle / Staff &amp; Line</bdi>)</strong>.</li>
+              </ul>
+              <p><strong>التمرين 03 (شركة DUVAL في الجزائر، وهران، وعنابة):</strong></p>
+              <ul>
+                <li><strong>الهيكل:</strong> هيكل <strong>تقسيمي جغرافي وبحسب المنتجات</strong> (<bdi dir="ltr">Structure divisionnelle par zone géographique et par produit</bdi>) مع وجود مستشار في الموارد البشرية لدى المدير العام (<bdi dir="ltr">Conseiller RH en État-major</bdi>).</li>
+                <li><strong>المبادئ الأساسية:</strong> اللامركزية في اتخاذ القرار (<bdi dir="ltr">Décentralisation</bdi>)، استقلالية كل وحدة/منطقة، وتقييم الأداء حسب نتائج كل قسم.</li>
+                <li><strong>المزايا:</strong> مرونة عالية وقرب من السوق المحلي، محاسبة واضحة لكل منتج/منطقة. <strong>العيوب:</strong> تكرار المصالح (مالي، تجاري، تقني في كل فرع)، ارتفاع التكاليف، وخطر التنافس الداخلي.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="chapter-footer">
+          <span class="status-tag" id="status-ch-1">غير مكتمل</span>
+          <button type="button" class="button" onclick="toggleChapterComplete(1)">إتمام الفصل 01</button>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section class="chapter" id="ch-2">
+        <div class="chapter-head">
+          <span class="step-badge">2</span>
+          <div>
+            <h2>مخطط تدفق المعلومات <bdi dir="ltr" class="fr-term">Diagramme des Flux (DFD)</bdi></h2>
+            <p class="chapter-sub">تغطي الفصل الأول (الجزء الثاني) وجميع تمارين <bdi dir="ltr">Fiche TD N°3 (Ex 01–07)</bdi></p>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <p>
+            مخطط التدفقات (<bdi dir="ltr">DF</bdi>) هو وصف بياني يمثّل حركة تبادل المعلومات داخل المؤسسة خلال نشاط معين. يرتكز على عنصرين أساسيين: <strong>الفاعل <bdi dir="ltr" class="fr-term">Acteur</bdi></strong> (داخلي أو خارجي يُمثّل بشكل بيضوي <bdi dir="ltr">Ovale</bdi>)، و<strong>التدفق المعلوماتي <bdi dir="ltr" class="fr-term">Flux d'information</bdi></strong> (سهم موجّه من المرسل إلى المستقبل يحمل وثيقة متداولة <bdi dir="ltr">Document circulant</bdi>).
+          </p>
+
+          <div class="inset">
+            <p class="inset-title">القواعد السبع لبناء مخطط تدفق معلومات صحيح</p>
+            <ol>
+              <li>نهتم فقط بتدفقات المعلومات (تُهمل تدفقات السلع والأموال ما لم تُرفق بوثيقة تبررها كالفاتورة أو وصل التسليم).</li>
+              <li>تُرقّم التدفقات ترتيباً زمنياً (<bdi dir="ltr">1, 2, 3…</bdi>)، ويُعطى الرقم نفسه لتدفقين متزامنين.</li>
+              <li>يمكن إرفاق التدفق بشرط (<bdi dir="ltr">Condition</bdi>) إذا لم يكن حدوثه دائماً.</li>
+              <li>إذا انتقلت الرسالة نفسها دون أي تغيير أو معالجة بين فاعلين، فلا تُعد تدفقاً معلوماتياً مستقلاً.</li>
+              <li>يبدأ النشاط من فاعل واحد فقط يُطلق أول تدفق معلوماتي (<bdi dir="ltr">Flux déclencheur</bdi>).</li>
+              <li>يجب أن يكون المخطط مترابطاً بالكامل (<bdi dir="ltr">Connexe</bdi>).</li>
+              <li>يصف المخطط نشاطاً واحداً محدداً (<bdi dir="ltr">Une seule activité</bdi>).</li>
+            </ol>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">محاكي تفاعلي خطوة بخطوة: بناء مخطط التدفق <bdi dir="ltr">(DFD)</bdi></h4>
+              <span class="status-tag" id="dfd-step-tag">الخطوة 1 / 4</span>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="button button--secondary button--active" id="dfd-case-cert" onclick="loadDfdCase('cert')">مثال الدرس: شهادة العمل</button>
+              <button type="button" class="button button--secondary" id="dfd-case-abs" onclick="loadDfdCase('abs')">TD3 Ex03: تبرير غياب طالب</button>
+              <button type="button" class="button button--secondary" id="dfd-case-son" onclick="loadDfdCase('son')">TD3 Ex06: صيانة SONELGAZ</button>
+            </div>
+
+            <div class="diagram-stage" id="dfd-svg-container"></div>
+
+            <div class="inset" id="dfd-step-desc"></div>
+
+            <div class="btn-row">
+              <button type="button" class="button button--secondary" id="dfd-prev-btn" onclick="stepDfd(-1)">الخطوة السابقة</button>
+              <button type="button" class="button" id="dfd-next-btn" onclick="stepDfd(1)">الخطوة التالية</button>
+            </div>
+          </div>
+
+          <h3>حلول جميع تمارين التدفقات (<bdi dir="ltr">Fiche TD N°3 — Exercices 01 à 07</bdi>)</h3>
+          <p class="chapter-sub">التمرينان 03 و06 متاحان خطوة بخطوة في المحاكي التفاعلي أعلاه، وتجد هنا خلاصة جميع التمارين السبعة:</p>
+          <div id="td3-drawers-container"></div>
+        </div>
+
+        <div class="chapter-footer">
+          <span class="status-tag" id="status-ch-2">غير مكتمل</span>
+          <button type="button" class="button" onclick="toggleChapterComplete(2)">إتمام الفصل 02</button>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section class="chapter" id="ch-3">
+        <div class="chapter-head">
+          <span class="step-badge">3</span>
+          <div>
+            <h2>منهجية <bdi dir="ltr">MERISE</bdi> ومستويات التجريد والترميز <bdi dir="ltr" class="fr-term">Méthodologie MERISE &amp; Codification</bdi></h2>
+            <p class="chapter-sub">تغطي الفصل الثاني والثالث (الجزء الأول) ومختبر الترميز (<bdi dir="ltr">TD N°4 Ex 03</bdi>)</p>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <p>
+            تُعد <bdi dir="ltr">MERISE</bdi> منهجية نسقية تفصل بين <strong>البيانات</strong> <bdi dir="ltr" class="fr-term">Données</bdi> و<strong>المعالجات</strong> <bdi dir="ltr" class="fr-term">Traitements</bdi> عبر ثلاث دورات: دورة التجريد (<bdi dir="ltr">Cycle d'abstraction</bdi>)، دورة الحياة (<bdi dir="ltr">Cycle de vie</bdi>)، ودورة القرار (<bdi dir="ltr">Cycle de décision</bdi>). وتبدأ عملياً بوضع المخطط التوجيهي (<bdi dir="ltr">Schéma directeur</bdi>) ثم الدراسة التمهيدية (<bdi dir="ltr">Étude préalable</bdi>).
+          </p>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">مصفوفة مستويات التجريد في <bdi dir="ltr">MERISE</bdi> (انقر على أي خلية لاستكشافها)</h4>
+              <span class="status-tag">3 مستويات × محوران</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>مستوى التجريد <bdi dir="ltr">(Niveau)</bdi></th>
+                    <th>القرار المحدد له</th>
+                    <th>محور البيانات <bdi dir="ltr">(Données)</bdi></th>
+                    <th>محور المعالجات <bdi dir="ltr">(Traitements)</bdi></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. التصوري</strong> <bdi dir="ltr">Conceptuel</bdi></td>
+                    <td>خيارات التسيير <bdi dir="ltr">Choix de gestion</bdi> (ماذا؟)</td>
+                    <td><button type="button" class="button button--secondary" onclick="selectMeriseCell('mcd')">MCD — كينونات وروابط</button></td>
+                    <td><button type="button" class="button button--secondary" onclick="selectMeriseCell('mct')">MCT — أحداث وعمليات</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. المنطقي / التنظيمي</strong> <bdi dir="ltr">Logique / Org.</bdi></td>
+                    <td>خيارات التنظيم <bdi dir="ltr">Choix d'organisation</bdi> (من، أين، متى؟)</td>
+                    <td><button type="button" class="button button--secondary" onclick="selectMeriseCell('mld')">MLD — جداول علائقية</button></td>
+                    <td><button type="button" class="button button--secondary" onclick="selectMeriseCell('mot')">MLT / MOT — مناصب وآلات</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. الفيزيائي / العملي</strong> <bdi dir="ltr">Physique / Opér.</bdi></td>
+                    <td>خيارات تقنية <bdi dir="ltr">Choix techniques</bdi> (كيف؟)</td>
+                    <td><button type="button" class="button button--secondary" onclick="selectMeriseCell('mpd')">MPD — قاعدة بيانات فعلية</button></td>
+                    <td><button type="button" class="button button--secondary" onclick="selectMeriseCell('mopt')">MOPT — برامج وتطبيقات</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="inset" id="merise-cell-detail">
+              <p class="inset-title">المستوى التصوري للبيانات <bdi dir="ltr">(MCD — Modèle Conceptuel des Données)</bdi></p>
+              <p>يمثّل البنية الدلالية للبيانات باستقلالية تامة عن التنظيم البشري أو أنظمة إدارة قواعد البيانات (<bdi dir="ltr">SGBD</bdi>)، اعتماداً على الكينونات والروابط والتعدديات.</p>
+            </div>
+          </div>
+
+          <h3>الربط بين الواقع والمستوى التصوري والمستوى الداخلي (الفصل الثاني)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الظاهرة الحقيقية <bdi dir="ltr">(Phénomène réel)</bdi></th>
+                  <th>المستوى التصوري <bdi dir="ltr">(Niveau Conceptuel)</bdi></th>
+                  <th>المستوى الداخلي <bdi dir="ltr">(Niveau Interne)</bdi></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>مجموعة أشياء من الواقع</td><td>صنف كينونة / رابط / حدث <bdi dir="ltr">Classe Entité</bdi></td><td>ملف <bdi dir="ltr">Fichier</bdi></td></tr>
+                <tr><td>فرد أو عنصر واحد</td><td>تحقق الصنف <bdi dir="ltr">Occurrence de classe</bdi></td><td>سجل <bdi dir="ltr">Article</bdi></td></tr>
+                <tr><td>خصائص العنصر</td><td>خاصية <bdi dir="ltr">Rubrique</bdi></td><td>قيمة حقل <bdi dir="ltr">Occurrence de rubrique</bdi></td></tr>
+                <tr><td>تمييز فريد للعنصر</td><td>معرّف <bdi dir="ltr">Référence</bdi></td><td>مؤشر دلالي <bdi dir="ltr">Indicatif</bdi></td></tr>
+                <tr><td>النظام ككل</td><td>المخطط التصوري <bdi dir="ltr">Schéma conceptuel</bdi></td><td>قاعدة بيانات + برمجية <bdi dir="ltr">BDD + Logiciel</bdi></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Codification Lab (TD 4 Ex 03) -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">مختبر الترميز التفاعلي (<bdi dir="ltr">Fiche TD N°4 — Exercice 03: Fichier FEMPL</bdi>)</h4>
+              <span class="status-tag">1500 موظف • 15 مصلحة</span>
+            </div>
+            <p>
+              المطلوب ترميز حقل رقم التسجيل (<bdi dir="ltr">Matricule</bdi>) بحيث يعكس سنة الدخول والجنس (مع استيعاب حتى <bdi dir="ltr">1500</bdi> موظف)، ورمز المصلحة (<bdi dir="ltr">15</bdi> مصلحة)، والحالة العائلية. جرّب تكوين رمز موظف فوري:
+            </p>
+            <div class="field-grid">
+              <div class="field-group">
+                <label class="field-label" for="code-year">سنة الدخول (رقمان)</label>
+                <input class="field-input" id="code-year" type="number" min="1990" max="2027" value="2026" oninput="updateCodificationPreview()">
+                <span class="field-hint">نأخذ آخر رقمين (مثلاً 26) أو 4 أرقام</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="code-sex">الجنس</label>
+                <select class="field-select" id="code-sex" onchange="updateCodificationPreview()">
+                  <option value="1">1 — ذكر (Masculin)</option>
+                  <option value="2">2 — أنثى (Féminin)</option>
+                </select>
+                <span class="field-hint">رمز مفصلي (1 للذكر، 2 للأنثى)</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="code-seq">الرقم التسلسلي (0001 إلى 1500)</label>
+                <input class="field-input" id="code-seq" type="number" min="1" max="1500" value="42" oninput="updateCodificationPreview()">
+                <span class="field-hint">4 أرقام ضرورية لتغطية 1500 موظف</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="code-srv">رقم المصلحة (01 إلى 15)</label>
+                <input class="field-input" id="code-srv" type="number" min="1" max="15" value="7" oninput="updateCodificationPreview()">
+                <span class="field-hint">رقمان على الأقل (01..15)</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="code-fam">الحالة العائلية</label>
+                <select class="field-select" id="code-fam" onchange="updateCodificationPreview()">
+                  <option value="C">C — أعزب (Célibataire)</option>
+                  <option value="M">M — متزوج (Marié)</option>
+                  <option value="D">D — مطلق (Divorcé)</option>
+                  <option value="V">V — أرمل (Veuf)</option>
+                </select>
+                <span class="field-hint">حرف واحد معبّر (Code mnémonique)</span>
+              </div>
+            </div>
+            <div class="inset inset--positive" id="codification-output" style="margin-top: var(--space-md)"></div>
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <span class="status-tag" id="status-ch-3">غير مكتمل</span>
+          <button type="button" class="button" onclick="toggleChapterComplete(3)">إتمام الفصل 03</button>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section class="chapter" id="ch-4">
+        <div class="chapter-head">
+          <span class="step-badge">4</span>
+          <div>
+            <h2>النموذج التصوري للبيانات <bdi dir="ltr" class="fr-term">Modèle Conceptuel des Données (MCD)</bdi></h2>
+            <p class="chapter-sub">المفاهيم الستة الأساسية، استخلاص التعدديات، والاعتماديات الوظيفية</p>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <p>
+            يرتكز نموذج الكينونة-الرابط (<bdi dir="ltr">Entité-Association</bdi>) على <strong>6 مفاهيم أساسية</strong>:
+          </p>
+          <ul>
+            <li><strong>الكينونة <bdi dir="ltr" class="fr-term">Entité</bdi>:</strong> كائن ملموس أو مجرد من مجال الدراسة (مثل <bdi dir="ltr">CLIENT, PRODUIT, COMMANDE</bdi>)، يُرسم داخل مستطيل.</li>
+            <li><strong>الخصائص <bdi dir="ltr" class="fr-term">Propriétés / Attributs</bdi>:</strong> البيانات الأولية التي تصف الكينونة أو الرابط.</li>
+            <li><strong>المعرّف <bdi dir="ltr" class="fr-term">Identifiant / Clé primaire</bdi>:</strong> خاصية فريدة تميز كل تحقق دون لبس، وتُكتب <u>مسطّرة</u> أعلى القائمة.</li>
+            <li><strong>الرابط <bdi dir="ltr" class="fr-term">Association</bdi>:</strong> علاقة دلالية بين كينونتين أو أكثر، يُسمى عادةً <strong>بفعل في المصدر</strong> (<bdi dir="ltr">Passer, Contenir, Livrer</bdi>).</li>
+            <li><strong>التعدديات <bdi dir="ltr" class="fr-term">Cardinalités (min, max)</bdi>:</strong> زوجان يحددان الحد الأدنى (<bdi dir="ltr">0</bdi> أو <bdi dir="ltr">1</bdi>) والحد الأقصى (<bdi dir="ltr">1</bdi> أو <bdi dir="ltr">N</bdi>) لمشاركة كل كينونة في الرابط.</li>
+            <li><strong>الاعتمادية الوظيفية <bdi dir="ltr" class="fr-term">Dépendance fonctionnelle</bdi>:</strong> علاقة حتمية حيث يحدد <bdi dir="ltr">A</bdi> قيمة <bdi dir="ltr">B</bdi> بشكل وحيد (<bdi dir="ltr">Code_Matière → Nom_Matière</bdi>).</li>
+          </ul>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">مستكشف التعدديات التفاعلي <bdi dir="ltr">(Cardinalités min, max)</bdi></h4>
+              <span class="status-tag">اسأل دائماً في الاتجاهين</span>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="button button--secondary button--active" id="card-preset-1" onclick="loadCardPreset('client_cde')">مثال الدرس: عميل ↔ طلبية</button>
+              <button type="button" class="button button--secondary" id="card-preset-2" onclick="loadCardPreset('cde_pdt')">مثال الدرس: طلبية ↔ منتج</button>
+              <button type="button" class="button button--secondary" id="card-preset-3" onclick="loadCardPreset('liv_fac')">مثال CHOLUX: تسليم ↔ فاتورة</button>
+            </div>
+
+            <div class="field-grid">
+              <div class="field-group">
+                <label class="field-label" for="card-left-select">تعددية الطرف الأيسر (<span id="card-left-name">CLIENT</span>)</label>
+                <select class="field-select" id="card-left-select" onchange="renderCardinalityLab()">
+                  <option value="0,1">(0,1) — صفر أو واحد على الأكثر</option>
+                  <option value="1,1">(1,1) — واحد بالضبط</option>
+                  <option value="0,N" selected>(0,N) — صفر أو عدة مرات</option>
+                  <option value="1,N">(1,N) — مرة واحدة على الأقل أو عدة مرات</option>
+                </select>
+                <span class="field-hint">كم مرة يرتبط عنصر من الطرف الأيسر بالطرف الأيمن؟</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="card-right-select">تعددية الطرف الأيمن (<span id="card-right-name">COMMANDE</span>)</label>
+                <select class="field-select" id="card-right-select" onchange="renderCardinalityLab()">
+                  <option value="0,1">(0,1) — صفر أو واحد على الأكثر</option>
+                  <option value="1,1" selected>(1,1) — واحد بالضبط</option>
+                  <option value="0,N">(0,N) — صفر أو عدة مرات</option>
+                  <option value="1,N">(1,N) — مرة واحدة على الأقل أو عدة مرات</option>
+                </select>
+                <span class="field-hint">كم مرة يرتبط عنصر من الطرف الأيمن بالطرف الأيسر؟</span>
+              </div>
+            </div>
+
+            <div class="diagram-stage" id="card-svg-stage"></div>
+            <div class="inset" id="card-explanation"></div>
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <span class="status-tag" id="status-ch-4">غير مكتمل</span>
+          <button type="button" class="button" onclick="toggleChapterComplete(4)">إتمام الفصل 04</button>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5 -->
+      <section class="chapter" id="ch-5">
+        <div class="chapter-head">
+          <span class="step-badge">5</span>
+          <div>
+            <h2>التحقق من صحة MCD عبر الصيغ النظامية <bdi dir="ltr" class="fr-term">Normalisation (1FN, 2FN, 3FN)</bdi></h2>
+            <p class="chapter-sub">تحويل النموذج الخام إلى نموذج مصحّح خالٍ من التكرار والتبعية العابرة</p>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <p>
+            التحقق (<bdi dir="ltr">Validation</bdi>) يعني تصحيح الـ <bdi dir="ltr">MCD</bdi> الخام باستخدام قواعد الصيغ النظامية الثلاث لمنع تكرار البيانات (<bdi dir="ltr">Redondance</bdi>) وشذوذ التحديث:
+          </p>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">الصيغة النظامية الأولى</span>
+              <span class="kpi-val">1FN</span>
+              <p class="kpi-desc">لكل كينونة ورابط معرّف، وجميع الخصائص أولية غير مركبة (<bdi dir="ltr">Élémentaires</bdi>).</p>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">الصيغة النظامية الثانية</span>
+              <span class="kpi-val">2FN</span>
+              <p class="kpi-desc"><bdi dir="ltr">1FN</bdi> + كل خاصية تعتمد على كامل المفتاح اعتمادية أولية (<bdi dir="ltr">Pas de dépendance partielle</bdi>).</p>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">الصيغة النظامية الثالثة</span>
+              <span class="kpi-val">3FN</span>
+              <p class="kpi-desc"><bdi dir="ltr">2FN</bdi> + كل خاصية تعتمد مباشرة على المفتاح دون تعدٍّ (<bdi dir="ltr">Pas de transitivité</bdi>).</p>
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">محوّل التصحيح التدريجي (أمثلة المحاضرة الرسمية)</h4>
+              <span class="status-tag" id="norm-stage-tag">مثال 1FN</span>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="button button--secondary button--active" id="norm-btn-1" onclick="selectNormCase(1)">الصيغة 1FN (العميل والعنوان)</button>
+              <button type="button" class="button button--secondary" id="norm-btn-2" onclick="selectNormCase(2)">الصيغة 2FN (سطر الطلبية والمنتج)</button>
+              <button type="button" class="button button--secondary" id="norm-btn-3" onclick="selectNormCase(3)">الصيغة 3FN (العميل والفئة)</button>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="button" id="norm-toggle-fix" onclick="toggleNormFix()">عرض النموذج بعد التصحيح (Validé)</button>
+            </div>
+
+            <div class="diagram-stage" id="norm-svg-stage"></div>
+            <div class="inset" id="norm-explanation"></div>
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <span class="status-tag" id="status-ch-5">غير مكتمل</span>
+          <button type="button" class="button" onclick="toggleChapterComplete(5)">إتمام الفصل 05</button>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6 -->
+      <section class="chapter" id="ch-6">
+        <div class="chapter-head">
+          <span class="step-badge">6</span>
+          <div>
+            <h2>التحويل الخوارزمي إلى النموذج المنطقي <bdi dir="ltr" class="fr-term">Passage MCD → MLD Relationnel</bdi></h2>
+            <p class="chapter-sub">تطبيق القواعد الثلاث + الحالة الخاصة <bdi dir="ltr">(1,1)</bdi></p>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <p>
+            الانتقال من <bdi dir="ltr">MCD</bdi> إلى النموذج المنطقي العلائقي (<bdi dir="ltr">MLD</bdi>) يخضع لثلاث قواعد خوارزمية صارمة، وهي القواعد نفسها التي تعتمدها أدوات الهندسة البرمجية مثل <bdi dir="ltr">PowerAMC</bdi>:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>القاعدة <bdi dir="ltr">(Règle)</bdi></th>
+                  <th>العنصر في <bdi dir="ltr">MCD</bdi></th>
+                  <th>الترجمة في <bdi dir="ltr">MLD</bdi></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>القاعدة 1</strong></td>
+                  <td>كل كينونة (<bdi dir="ltr">Entité</bdi>)</td>
+                  <td>تصبح جدولاً (<bdi dir="ltr">Relation / Table</bdi>)؛ المعرّف يصبح مفتاحاً أساسياً (<bdi dir="ltr">Clé primaire</bdi>) والخصائص تصبح أعمدة.</td>
+                </tr>
+                <tr>
+                  <td><strong>القاعدة 2</strong></td>
+                  <td>رابط من نوع <bdi dir="ltr">1 : N</bdi></td>
+                  <td>إنشاء <strong>مفتاح أجنبي (<bdi dir="ltr">#Clé étrangère</bdi>)</strong> في الجدول الموافق للكينونة التي تملك التعددية القصوى <bdi dir="ltr">1</bdi>، يشير إلى المفتاح الأساسي للكينونة الأخرى.</td>
+                </tr>
+                <tr>
+                  <td><strong>القاعدة 3</strong></td>
+                  <td>رابط من نوع <bdi dir="ltr">N : N</bdi></td>
+                  <td>إنشاء <strong>جدول جديد</strong> مفتاحه الأساسي مركب من المفاتيح الأجنبية للكينونات المرتبطة، وتضاف إليه خصائص الرابط (مثل <bdi dir="ltr">Qté</bdi>).</td>
+                </tr>
+                <tr>
+                  <td><strong>حالة خاصة <bdi dir="ltr">1 : 1</bdi></strong></td>
+                  <td>رابط <bdi dir="ltr">(0,1) — (1,1)</bdi> أو <bdi dir="ltr">(1,1) — (1,1)</bdi></td>
+                  <td>إما دمج الكينونتين في جدول واحد، أو وضع مفتاح أجنبي وحيد (<bdi dir="ltr">UNIQUE</bdi>) في جدول الطرف الإلزامي <bdi dir="ltr">(1,1)</bdi>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">محوّل <bdi dir="ltr">MCD → MLD</bdi> خطوة بخطوة (نظام إدارة الطلبيات من المحاضرة)</h4>
+              <span class="status-tag" id="mld-step-tag">القاعدة 1 / 3</span>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="button button--secondary button--active" id="mld-btn-1" onclick="selectMldStep(1)">القاعدة 1: تحويل الكينونات</button>
+              <button type="button" class="button button--secondary" id="mld-btn-2" onclick="selectMldStep(2)">القاعدة 2: رابط 1:N (Passer)</button>
+              <button type="button" class="button button--secondary" id="mld-btn-3" onclick="selectMldStep(3)">القاعدة 3: رابط N:N (Ligne)</button>
+            </div>
+
+            <div class="diagram-stage" id="mld-svg-stage"></div>
+            <div id="mld-tables-output"></div>
+            <div class="inset" id="mld-explanation"></div>
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <span class="status-tag" id="status-ch-6">غير مكتمل</span>
+          <button type="button" class="button" onclick="toggleChapterComplete(6)">إتمام الفصل 06</button>
+        </div>
+      </section>
+
+      <!-- CHAPTER 7 -->
+      <section class="chapter" id="ch-7">
+        <div class="chapter-head">
+          <span class="step-badge">7</span>
+          <div>
+            <h2>نمذجة المعالجات: <bdi dir="ltr">MCT</bdi> و <bdi dir="ltr">MOT / MLT</bdi></h2>
+            <p class="chapter-sub">التمثيل التصوري والتنظيمي للمعالجات: الأحداث، التزامن، العمليات ومناصب العمل</p>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <p>
+            بعد نمذجة البيانات الساكنة عبر <bdi dir="ltr">MCD</bdi> و <bdi dir="ltr">MLD</bdi>، تركز <bdi dir="ltr">MERISE</bdi> على البعد الديناميكي (المعالجات) في مستويين كما ورد في جدول مستويات التجريد:
+          </p>
+          <ul>
+            <li><strong>النموذج التصوري للمعالجات <bdi dir="ltr" class="fr-term">MCT — Modèle Conceptuel des Traitements</bdi>:</strong> يصف ماذا يفعل النظام دون النظر إلى من ينفّذ أو كيف. يعتمد على: <strong>الحدث المُشغّل</strong> (<bdi dir="ltr">Événement</bdi>)، <strong>التزامن</strong> (<bdi dir="ltr">Synchronisation</bdi> مثل <bdi dir="ltr">ET / OU</bdi>)، <strong>العملية</strong> (<bdi dir="ltr">Opération</bdi> لا تتجزأ)، و<strong>قواعد الإصدار</strong> (<bdi dir="ltr">Règles d'émission</bdi>: <bdi dir="ltr">OK / KO</bdi>) التي تنتج أحداثاً جديدة.</li>
+            <li><strong>النموذج التنظيمي / المنطقي للمعالجات <bdi dir="ltr" class="fr-term">MOT / MLT</bdi>:</strong> يضيف الأبعاد التنظيمية: <strong>من؟</strong> (منصب العمل <bdi dir="ltr">Poste de travail</bdi>)، <strong>متى؟</strong> (التوقيت أو الدورية <bdi dir="ltr">Temps / Périodicité</bdi>)، و<strong>كيف؟</strong> (طبيعة المعالجة: يدوية <bdi dir="ltr">Manuelle</bdi>، تفاعلية <bdi dir="ltr">Interactive</bdi>، أو آلية <bdi dir="ltr">Automatique</bdi>).</li>
+          </ul>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">عرض تفاعلي: من <bdi dir="ltr">MCT</bdi> إلى <bdi dir="ltr">MOT</bdi> (سيناريو معالجة طلبية وتبرير غياب)</h4>
+              <span class="status-tag">تبديل المستوى</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="button button--secondary button--active" id="proc-btn-mct" onclick="selectProcMode('mct')">المستوى التصوري (MCT)</button>
+              <button type="button" class="button button--secondary" id="proc-btn-mot" onclick="selectProcMode('mot')">المستوى التنظيمي (MOT / MLT)</button>
+            </div>
+            <div id="proc-stage"></div>
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <span class="status-tag" id="status-ch-7">غير مكتمل</span>
+          <button type="button" class="button" onclick="toggleChapterComplete(7)">إتمام الفصل 07</button>
+        </div>
+      </section>
+
+      <!-- CHAPTER 8 -->
+      <section class="chapter" id="ch-8">
+        <div class="chapter-head">
+          <span class="step-badge">8</span>
+          <div>
+            <h2>دراسة الحالة الشاملة <bdi dir="ltr">CHOLUX</bdi> واختبار التقييم الذاتي</h2>
+            <p class="chapter-sub">الربط بين <bdi dir="ltr">TD N°2 Ex 04</bdi> ونموذج <bdi dir="ltr">MCD / MLD</bdi> الكامل + 8 أسئلة تفاعلية</p>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <p>
+            تجمع دراسة حالة مؤسسة <strong>CHOLUX</strong> (تصنيع وتسويق الأحذية، <bdi dir="ltr">TD N°2 Ex 04</bdi>) بين كل محاور المقرر: الهيكل التنظيمي، تدفقات المعلومات بين <bdi dir="ltr">SD / SI / SO</bdi>، التصنيف، وبناء <bdi dir="ltr">MCD</bdi> ثم <bdi dir="ltr">MLD</bdi> انطلاقاً من قواعد التسيير النصية.
+          </p>
+
+          <details class="ex-drawer" open>
+            <summary>الحل الكامل لدراسة حالة <bdi dir="ltr">CHOLUX</bdi> (الهيكل + التصنيف + مخطط <bdi dir="ltr">MCD → MLD</bdi>)</summary>
+            <div class="drawer-content">
+              <p><strong>1. الهيكل التنظيمي والتصنيف:</strong></p>
+              <ul>
+                <li><strong>التصنيف:</strong> مؤسسة عائلية خاصة، قطاع النشاط: <strong>صناعية وتجارية</strong> (<bdi dir="ltr">Industrielle et commerciale</bdi>)، نوع الإنتاج: <strong>سلع مادية</strong> (<bdi dir="ltr">Biens: chaussures, semelles, lacets</bdi>).</li>
+                <li><strong>الهيكل:</strong> مديرية عامة (<bdi dir="ltr">DG</bdi>) مرتبطة بمصالح عامة استشارية وتصميمية (<bdi dir="ltr">Services généraux — État-major</bdi>) وتشرف على 3 مديريات: التقنية (الإنتاج والصيانة)، التجارية (المشتريات، المبيعات، الطلبيات، الفوترة، الإشهار، ومخازن المواد والمنتجات)، والإدارية (المستخدمون، المحاسبة والمالية) — أي هيكل <strong>هرمي-وظيفي</strong>.</li>
+              </ul>
+
+              <p><strong>2. قواعد التسيير واستخلاص الكينونات والتعدديات (من نص CHOLUX):</strong></p>
+              <ul>
+                <li>يمكن للعميل إرسال عدة طلبيات، وكل طلبية تخص عميلاً واحداً: <bdi dir="ltr">CLIENT (0,N) — Passer — (1,1) COMMANDE</bdi>.</li>
+                <li>الطلبية الواحدة قد ينتج عنها عدة تسليمات، والتسليم يخص طلبية واحدة: <bdi dir="ltr">COMMANDE (0,N) — Donner lieu — (1,1) LIVRAISON</bdi>.</li>
+                <li>كل تسليم يولّد فاتورة واحدة: <bdi dir="ltr">LIVRAISON (1,1) — Facturer — (1,1) FACTURE</bdi>.</li>
+                <li>كل وثيقة (طلبية، تسليم، فاتورة) تحتوي على عدة أسطر منتجات: روابط <bdi dir="ltr">N:N</bdi> مع <bdi dir="ltr">PRODUIT</bdi> تحمل الكمية (<bdi dir="ltr">Qté_cmd, Qté_livrée, Qté_fact, PU</bdi>).</li>
+              </ul>
+
+              <p><strong>3. النموذج المنطقي العلائقي <bdi dir="ltr">(MLD)</bdi> المستنتج لـ CHOLUX:</strong></p>
+              <div class="mld-schema-line"><span class="pk">CLIENT</span> (<span class="pk">NoClient</span>, Désignation, Adresse_Liv, Email, Tel, Fax)</div>
+              <div class="mld-schema-line"><span class="pk">CONVENTION</span> (<span class="pk">NoConv</span>, Date_Debut, Date_Fin, <span class="fk">#NoClient</span>)</div>
+              <div class="mld-schema-line"><span class="pk">COMMANDE</span> (<span class="pk">Ref_Cmd</span>, NoBC_Client, Date_Cmd, <span class="fk">#NoClient</span>)</div>
+              <div class="mld-schema-line"><span class="pk">LIVRAISON</span> (<span class="pk">NoBL</span>, Date_Liv, <span class="fk">#Ref_Cmd</span>)</div>
+              <div class="mld-schema-line"><span class="pk">FACTURE</span> (<span class="pk">NoFact</span>, Date_Fact, Montant_TVA, Total_TTC, Montant_Remise, Total_Net, <span class="fk">#NoBL</span>)</div>
+              <div class="mld-schema-line"><span class="pk">PRODUIT</span> (<span class="pk">Code_Pdt</span>, Caractéristiques, Modèle)</div>
+              <div class="mld-schema-line"><span class="pk">LIGNE_CMD</span> (<span class="pk fk">#Ref_Cmd</span>, <span class="pk fk">#Code_Pdt</span>, Qté_Commandée)</div>
+              <div class="mld-schema-line"><span class="pk">LIGNE_LIV</span> (<span class="pk fk">#NoBL</span>, <span class="pk fk">#Code_Pdt</span>, Qté_Livrée)</div>
+              <div class="mld-schema-line"><span class="pk">LIGNE_FACT</span> (<span class="pk fk">#NoFact</span>, <span class="pk fk">#Code_Pdt</span>, Qté_Facturée, PU_Vente)</div>
+            </div>
+          </details>
+
+          <div class="lab-panel" id="quiz-panel">
+            <div class="lab-header">
+              <h4 class="lab-title">اختبار التقييم الذاتي (<bdi dir="ltr">Quiz Bilangue — 8 Questions</bdi>)</h4>
+              <span class="status-tag" id="quiz-score-tag">النتيجة: 0 / 8</span>
+            </div>
+            <div id="quiz-container"></div>
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <span class="status-tag" id="status-ch-8">غير مكتمل</span>
+          <button type="button" class="button" onclick="toggleChapterComplete(8)">إتمام الفصل 08</button>
+        </div>
+      </section>
+
+      <footer class="sources-footer">
+        <strong>المصادر المعتمدة:</strong> محاضرات مقياس مدخل إلى نظم المعلومات (<bdi dir="ltr">Chapitre 1 Partie I &amp; II, Chapitre 2 Partie I, Chapitre 3 Partie I &amp; II</bdi>) وسلاسل الأعمال الموجهة (<bdi dir="ltr">Fiche TD N°1, N°2, N°3, N°4</bdi>) — قسم الإعلام الآلي، كلية العلوم الدقيقة، جامعة جيلالي ليابس سيدي بلعباس، السنة الجامعية 2026–2027.
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT (notebookAppApi + safe fallback)
+    // =========================================================================
+    const appState = {
+      completedChapters: [],
+      hideFrench: false,
+      td1Answers: {},
+      quizAnswers: {},
+      activeSubsystem: 'sd',
+      activeDfdCase: 'cert',
+      activeDfdStep: 0,
+      activeMeriseCell: 'mcd',
+      activeNormCase: 1,
+      showNormFix: false,
+      activeMldStep: 1,
+      activeProcMode: 'mct'
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Graceful noop if outside host
+      }
+    }
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedChapters)) appState.completedChapters = saved.completedChapters;
+            if (typeof saved.hideFrench === 'boolean') appState.hideFrench = saved.hideFrench;
+            if (saved.td1Answers && typeof saved.td1Answers === 'object') appState.td1Answers = saved.td1Answers;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (saved.activeSubsystem) appState.activeSubsystem = saved.activeSubsystem;
+            if (saved.activeDfdCase) appState.activeDfdCase = saved.activeDfdCase;
+            if (typeof saved.activeDfdStep === 'number') appState.activeDfdStep = saved.activeDfdStep;
+            if (saved.activeMeriseCell) appState.activeMeriseCell = saved.activeMeriseCell;
+            if (typeof saved.activeNormCase === 'number') appState.activeNormCase = saved.activeNormCase;
+            if (typeof saved.showNormFix === 'boolean') appState.showNormFix = saved.showNormFix;
+            if (typeof saved.activeMldStep === 'number') appState.activeMldStep = saved.activeMldStep;
+            if (saved.activeProcMode) appState.activeProcMode = saved.activeProcMode;
+          }
+        }
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    // =========================================================================
+    // GLOBAL NAVIGATION & PROGRESS
+    // =========================================================================
+    function toggleFrenchTerms() {
+      appState.hideFrench = !appState.hideFrench;
+      applyFrenchToggle();
+      persistState();
+    }
+
+    function applyFrenchToggle() {
+      const btn = document.getElementById('btn-toggle-fr');
+      if (appState.hideFrench) {
+        document.body.classList.add('hide-fr');
+        if (btn) btn.textContent = `إظهار المصطلحات الفرنسية المدمجة`;
+      } else {
+        document.body.classList.remove('hide-fr');
+        if (btn) btn.textContent = `إخفاء المصطلحات الفرنسية المدمجة`;
+      }
+    }
+
+    function jumpToChapter(hash) {
+      if (!hash) return;
+      const target = document.querySelector(hash);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleChapterComplete(num) {
+      const idx = appState.completedChapters.indexOf(num);
+      if (idx === -1) {
+        appState.completedChapters.push(num);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      renderProgress();
+      persistState();
+    }
+
+    function renderProgress() {
+      const total = 8;
+      const count = appState.completedChapters.length;
+      const pct = Math.round((count / total) * 100);
+
+      const headerBadge = document.getElementById('header-progress-badge');
+      if (headerBadge) headerBadge.textContent = `التقدم: ${count} / ${total} فصول`;
+
+      const sidebarText = document.getElementById('sidebar-progress-text');
+      if (sidebarText) sidebarText.textContent = `${count} / ${total}`;
+
+      const sidebarBar = document.getElementById('sidebar-progress-bar');
+      if (sidebarBar) sidebarBar.style.width = `${pct}%`;
+
+      for (let i = 1; i <= total; i++) {
+        const isDone = appState.completedChapters.indexOf(i) !== -1;
+        const doneEl = document.getElementById(`done-${i}`);
+        if (doneEl) doneEl.hidden = !isDone;
+
+        const statusEl = document.getElementById(`status-ch-${i}`);
+        if (statusEl) {
+          statusEl.textContent = isDone ? `مكتمل` : `غير مكتمل`;
+          statusEl.className = isDone ? `status-tag status-tag--positive` : `status-tag`;
+        }
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `انقر مرة أخرى لتأكيد إعادة التعيين`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `إعادة تعيين التقدم`;
+      appState.completedChapters = [];
+      appState.td1Answers = {};
+      appState.quizAnswers = {};
+      renderProgress();
+      renderTD1Ex2();
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // CHAPTER 1: SUBSYSTEMS, TD1 EX2 & RIVAL ORGANIGRAMME
+    // =========================================================================
+    const subsystemData = {
+      sd: {
+        title: `نظام القيادة أو القرار (SD — Système de Décision / Pilotage)`,
+        text: `يحدّد الأهداف والاستراتيجيات، يصدر القرارات والأوامر نحو النظام التشغيلي عبر نظام المعلومات، ويراقب مدى تحقق النتائج. مثال في شركة CHOLUX: تحديد أهداف المبيعات أو الموافقة على اتفاقيات العملاء الكبرى.`
+      },
+      si: {
+        title: `نظام المعلومات (SI — Système d'Information)`,
+        text: `هو مجموعة الموارد المنظمة التي تقوم بأربع وظائف جوهرية: جمع المعلومات (Collecter)، تخزينها (Mémoriser)، معالجتها (Traiter)، وبثّها (Transmettre) بين النظامين الآخرين والمحيط الخارجي.`
+      },
+      so: {
+        title: `النظام التشغيلي (SO — Système Opérant)`,
+        text: `يضمن السير الفعلي للنظام عبر الإنتاج المادي للسلع والخدمات (تحويل المواد الأولية إلى منتجات، أو تقديم الخدمة للمستفيد). يتصل مباشرة بالمحيط الخارجي عبر التدفقات المادية ويخضع لمراقبة نظام القيادة.`
+      }
+    };
+
+    function selectSubsystem(key) {
+      appState.activeSubsystem = key;
+      ['sd', 'si', 'so'].forEach(function (k) {
+        const b = document.getElementById(`sys-btn-${k}`);
+        if (b) b.className = k === key ? `button button--secondary button--active` : `button button--secondary`;
+        const poly = document.getElementById(`poly-${k}`);
+        if (poly) {
+          if (k === key) {
+            poly.setAttribute('stroke-width', '4');
+          } else {
+            poly.setAttribute('stroke-width', '2');
+          }
+        }
+      });
+      const box = document.getElementById('sys-detail-box');
+      const d = subsystemData[key];
+      if (box && d) {
+        box.innerHTML = `<p class="inset-title">${d.title}</p><p>${d.text}</p>`;
+      }
+      persistState();
+    }
+
+    const td1Ex2Items = [
+      { id: 'usine', label: `مصنع (Usine)`, sector: `Industrielles`, prod: `Biens` },
+      { id: 'sec', label: `مكتب أمانة (Secrétariat)`, sector: `Prestataires de services`, prod: `Services` },
+      { id: 'cord', label: `إسكافي (Cordonnier)`, sector: `Prestataires de services`, prod: `Services` },
+      { id: 'epic', label: `بقالة (Épicerie)`, sector: `Commerciales`, prod: `Biens` },
+      { id: 'taxi', label: `سيارة أجرة (Taxi)`, sector: `Prestataires de services`, prod: `Services` },
+      { id: 'arch', label: `مكتب هندسة معمارية (Architecture)`, sector: `Prestataires de services`, prod: `Services` },
+      { id: 'mine', label: `منجم (Mine)`, sector: `Industrielles`, prod: `Biens` }
+    ];
+
+    function renderTD1Ex2() {
+      const tbody = document.getElementById('td1-ex2-body');
+      if (!tbody) return;
+      let html = ``;
+      let correctCount = 0;
+
+      td1Ex2Items.forEach(function (item) {
+        const saved = appState.td1Answers[item.id] || { sector: '', prod: '', checked: false };
+        let statusText = `—`;
+        let statusClass = ``;
+        if (saved.checked) {
+          const ok = saved.sector === item.sector && saved.prod === item.prod;
+          if (ok) {
+            correctCount++;
+            statusText = `صحيح`;
+            statusClass = `status-tag status-tag--positive`;
+          } else {
+            statusText = `راجع الاختيار`;
+            statusClass = `status-tag status-tag--warning`;
+          }
+        }
+        html += `<tr>
+          <td><strong>${item.label}</strong></td>
+          <td>
+            <select class="field-select" aria-label="قطاع النشاط لـ ${item.label}" onchange="setTD1Field('${item.id}', 'sector', this.value)">
+              <option value="">اختر القطاع...</option>
+              <option value="Commerciales" ${saved.sector === 'Commerciales' ? 'selected' : ''}>تجارية (Commerciales)</option>
+              <option value="Industrielles" ${saved.sector === 'Industrielles' ? 'selected' : ''}>صناعية (Industrielles)</option>
+              <option value="Prestataires de services" ${saved.sector === 'Prestataires de services' ? 'selected' : ''}>مقدمة خدمات (Prestataires de services)</option>
+            </select>
+          </td>
+          <td>
+            <select class="field-select" aria-label="نوع الإنتاج لـ ${item.label}" onchange="setTD1Field('${item.id}', 'prod', this.value)">
+              <option value="">اختر النوع...</option>
+              <option value="Biens" ${saved.prod === 'Biens' ? 'selected' : ''}>سلع (Biens)</option>
+              <option value="Services" ${saved.prod === 'Services' ? 'selected' : ''}>خدمات (Services)</option>
+            </select>
+          </td>
+          <td><span class="${statusClass}">${statusText}</span></td>
+        </tr>`;
+      });
+
+      tbody.innerHTML = html;
+      const tag = document.getElementById('td1-score-tag');
+      if (tag) tag.textContent = `${correctCount} / ${td1Ex2Items.length} مصنّفة`;
+    }
+
+    function setTD1Field(id, field, val) {
+      if (!appState.td1Answers[id]) appState.td1Answers[id] = { sector: '', prod: '', checked: false };
+      appState.td1Answers[id][field] = val;
+      appState.td1Answers[id].checked = false;
+      persistState();
+    }
+
+    function checkTD1Ex2() {
+      td1Ex2Items.forEach(function (item) {
+        if (!appState.td1Answers[item.id]) appState.td1Answers[item.id] = { sector: '', prod: '', checked: true };
+        appState.td1Answers[item.id].checked = true;
+      });
+      renderTD1Ex2();
+      persistState();
+    }
+
+    function fillTD1Ex2Solutions() {
+      td1Ex2Items.forEach(function (item) {
+        appState.td1Answers[item.id] = { sector: item.sector, prod: item.prod, checked: true };
+      });
+      renderTD1Ex2();
+      persistState();
+    }
+
+    const rivalNodes = {
+      dir: {
+        title: `الإدارة العامة (2 أفراد)`,
+        text: `المدير العام R. MESSAFER (1) ومساعدته A. SAYEM (1) التي تنوب عنه وتساعده في مهامه القيادية.`
+      },
+      com: {
+        title: `المصلحة التجارية — M. MOKADEM (12 فرداً)`,
+        text: `رئيس المصلحة M. MOKADEM (1) + قسم المبيعات بقيادة S. HACINI ومعه 6 تجاريين (7) + قسم المشتريات بقيادة M. MENAD ومعه 3 موظفين (4). المجموع = 12 فرداً.`
+      },
+      adm: {
+        title: `المصلحة الإدارية — H. LARBI (9 أفراد)`,
+        text: `رئيس المصلحة H. LARBI (1) + المحاسبة بقيادة S. AMMAR ومعه محاسبان (3) + تسيير المستخدمين بقيادة N. ZAHAF ومعه 4 موظفين (5). المجموع = 9 أفراد.`
+      },
+      tech: {
+        title: `المصلحة التقنية — O. EDDIR (30 فرداً)`,
+        text: `رئيس المصلحة O. EDDIR (1) + 3 رؤساء فرق (Chefs d'équipe) + 26 عاملاً (Ouvriers). المجموع = 30 فرداً. المجموع الكلي للشركة = 2 + 12 + 9 + 30 = 53 شخصاً.`
+      }
+    };
+
+    function selectRivalNode(key) {
+      const box = document.getElementById('rival-detail-box');
+      const d = rivalNodes[key];
+      if (box && d) {
+        box.innerHTML = `<p class="inset-title">${d.title}</p><p>${d.text}</p>`;
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER 2: INTERACTIVE DFD STEPPER & TD3 SOLUTIONS
+    // =========================================================================
+    const dfdCases = {
+      cert: {
+        title: `مثال الدرس: طلب شهادة العمل (Certificat de travail)`,
+        actors: [
+          { id: 'emp', x: 110, y: 135, label: `الموظف`, sub: `Employé (Externe)` },
+          { id: 'sp', x: 370, y: 135, label: `مصلحة المستخدمين`, sub: `Service Personnel` },
+          { id: 'dir', x: 630, y: 135, label: `المدير`, sub: `Directeur` }
+        ],
+        steps: [
+          {
+            from: 0, to: 1, yOff: -25, num: `1`,
+            label: `طلب شهادة + معلومات شخصية`,
+            desc: `<strong>الخطوة 1:</strong> يتقدّم الموظف إلى مصلحة المستخدمين لإيداع طلب شهادة عمل مرفق بمعلوماته الشخصية. هذه هي نقطة انطلاق النشاط (فاعل واحد مُطلق).`
+          },
+          {
+            from: 1, to: 0, yOff: 28, num: `2a [خطأ]`,
+            label: `رد للتصحيح (إن وُجد خطأ في الملف)`,
+            desc: `<strong>الخطوة 2a (تدفق مشروط):</strong> يقوم موظف المصلحة بالتحقق في الملفات. إذا اكتُشف خطأ، يحرّر رداً للموظف المعني للشروع في إجراء تصحيح البيانات.`
+          },
+          {
+            from: 1, to: 2, yOff: -25, num: `2b [صحيح]`,
+            label: `نسخة الشهادة للتوقيع`,
+            desc: `<strong>الخطوة 2b (تدفق مشروط):</strong> إذا كان الملف خالياً من الأخطاء، تُعد نسخة من شهادة العمل وتُرسل إلى المدير قصد التوقيع عليها.`
+          },
+          {
+            from: 2, to: 1, yOff: 28, num: `3`,
+            label: `الشهادة موقّعة`,
+            desc: `<strong>الخطوة 3 ثم 4:</strong> بعد توقيع المدير، تُعاد الشهادة إلى مصلحة المستخدمين (3) ثم تُسلّم رسمياً إلى الموظف المعني (4).`
+          }
+        ]
+      },
+      abs: {
+        title: `TD N°3 Ex 03: تبرير غياب الطالب (مهلة 48 ساعة)`,
+        actors: [
+          { id: 'etd', x: 95, y: 135, label: `الطالب`, sub: `Étudiant` },
+          { id: 'sec', x: 315, y: 135, label: `أمانة القسم`, sub: `Secrétariat` },
+          { id: 'chf', x: 525, y: 135, label: `رئيس القسم`, sub: `Chef Dép.` },
+          { id: 'ens', x: 675, y: 135, label: `الأساتذة`, sub: `Enseignants` }
+        ],
+        steps: [
+          {
+            from: 0, to: 1, yOff: -25, num: `1`,
+            label: `طلب + شهادة طبية (< 48h)`,
+            desc: `<strong>الخطوة 1:</strong> في أجل لا يتعدى 48 ساعة، يودع الطالب طلباً مرفقاً بالوثائق الطبية (وصفة وشهادة طبية) لدى أمانة القسم.`
+          },
+          {
+            from: 1, to: 0, yOff: 28, num: `2a [مرفوض]`,
+            label: `إرجاع الوثائق والرفض`,
+            desc: `<strong>الخطوة 2a:</strong> إذا وُجد خلل (تجاوز مهلة 48 ساعة أو علاج غير متبع)، يُرفض الطلب وتُعاد الوثائق إلى الطالب.`
+          },
+          {
+            from: 1, to: 2, yOff: -25, num: `2b [مقبول]`,
+            label: `تبرير + قائمة حصص TD/TP للتوقيع`,
+            desc: `<strong>الخطوة 2b ثم 3:</strong> إذا قُبل الملف، تتحقق الأمانة من استعمال الزمن وتُعد مبرر الغياب وترسله إلى رئيس القسم للمصادقة والتوقيع (2b)، ثم تسترجعه (3).`
+          },
+          {
+            from: 1, to: 0, yOff: 55, num: `4 → 5`,
+            label: `تسليم المبرر ← تقديمه للأساتذة`,
+            desc: `<strong>الخطوة 4 ثم 5:</strong> تسلم الأمانة مبرر الغياب الموقّع للطالب (4)، ليقدّمه الطالب بدوره للأساتذة عند الطلب (5).`
+          }
+        ]
+      },
+      son: {
+        title: `TD N°3 Ex 06: صيانة معدات SONELGAZ`,
+        actors: [
+          { id: 'cli', x: 110, y: 135, label: `الزبون`, sub: `Client` },
+          { id: 'com', x: 370, y: 135, label: `المصلحة التجارية`, sub: `Service Commercial` },
+          { id: 'tec', x: 630, y: 135, label: `المصلحة التقنية`, sub: `Service Technique` }
+        ],
+        steps: [
+          {
+            from: 0, to: 1, yOff: -28, num: `1`,
+            label: `طلب صيانة (Demande)`,
+            desc: `<strong>الخطوة 1:</strong> عند حدوث عطل، يودع الزبون طلب صيانة لدى أقرب مصلحة تجارية.`
+          },
+          {
+            from: 1, to: 2, yOff: -28, num: `2`,
+            label: `الطلب المؤكّد`,
+            desc: `<strong>الخطوة 2:</strong> بعد فحص محتوى الطلب، تؤكد المصلحة التجارية الطلب وترسله إلى المصلحة التقنية.`
+          },
+          {
+            from: 2, to: 0, yOff: 28, num: `3`,
+            label: `محضر الإصلاح (نسختان PV)`,
+            desc: `<strong>الخطوة 3:</strong> يتنقل الفريق التقني لمعاينة العطل وإحضار العتاد ثم إصلاحه، ويُعد محضراً (PV) في نسختين يُسلّم للزبون للمراجعة والتوقيع.`
+          },
+          {
+            from: 0, to: 2, yOff: 60, num: `4 → 5`,
+            label: `نسخة PV موقّعة ← التجارية للفوترة`,
+            desc: `<strong>الخطوة 4 ثم 5:</strong> يوقّع الزبون النسختين، يحتفظ بواحدة ويرجع الثانية للفريق (4)، الذي يحيلها للمصلحة التجارية لإدراج مصاريف الإصلاح في الفاتورة القادمة (5).`
+          }
+        ]
+      }
+    };
+
+    function loadDfdCase(caseId, preserveStep) {
+      appState.activeDfdCase = caseId;
+      if (!preserveStep) appState.activeDfdStep = 0;
+      ['cert', 'abs', 'son'].forEach(function (id) {
+        const b = document.getElementById(`dfd-case-${id}`);
+        if (b) b.className = id === caseId ? `button button--secondary button--active` : `button button--secondary`;
+      });
+      renderDfdStepper();
+      if (!preserveStep) persistState();
+    }
+
+    function stepDfd(delta) {
+      const c = dfdCases[appState.activeDfdCase];
+      if (!c) return;
+      const next = appState.activeDfdStep + delta;
+      if (next >= 0 && next < c.steps.length) {
+        appState.activeDfdStep = next;
+        renderDfdStepper();
+        persistState();
+      }
+    }
+
+    function renderDfdStepper() {
+      const c = dfdCases[appState.activeDfdCase] || dfdCases.cert;
+      const stepIdx = Math.min(appState.activeDfdStep, c.steps.length - 1);
+      const step = c.steps[stepIdx];
+
+      const tag = document.getElementById('dfd-step-tag');
+      if (tag) tag.textContent = `الخطوة ${stepIdx + 1} / ${c.steps.length}`;
+
+      const prevBtn = document.getElementById('dfd-prev-btn');
+      const nextBtn = document.getElementById('dfd-next-btn');
+      if (prevBtn) prevBtn.disabled = stepIdx === 0;
+      if (nextBtn) nextBtn.disabled = stepIdx === c.steps.length - 1;
+
+      const descEl = document.getElementById('dfd-step-desc');
+      if (descEl) descEl.innerHTML = `<p class="inset-title">${c.title}</p><p>${step.desc}</p>`;
+
+      const stage = document.getElementById('dfd-svg-container');
+      if (!stage) return;
+
+      let svg = `<svg viewBox="0 0 760 250" direction="ltr" aria-label="${c.title}">
+        <defs>
+          <marker id="dfd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
+          </marker>
+          <marker id="dfd-arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline-variant)" />
+          </marker>
+        </defs>`;
+
+      // Draw all step arrows
+      c.steps.forEach(function (st, idx) {
+        const a1 = c.actors[st.from];
+        const a2 = c.actors[st.to];
+        const isCurrent = idx === stepIdx;
+        const isPast = idx < stepIdx;
+        const color = isCurrent ? `var(--tertiary)` : (isPast ? `var(--on-surface)` : `var(--outline-variant)`);
+        const width = isCurrent ? `3` : `1.5`;
+        const marker = isCurrent ? `url(#dfd-arr)` : `url(#dfd-arr-dim)`;
+        const xStart = a1.x + (a2.x > a1.x ? 55 : -55);
+        const xEnd = a2.x + (a2.x > a1.x ? -55 : 55);
+        const y = a1.y + st.yOff;
+        const midX = (xStart + xEnd) / 2;
+
+        svg += `<path d="M ${xStart} ${y} Q ${midX} ${y + (st.yOff < 0 ? -24 : 24)} ${xEnd} ${y}" fill="none" stroke="${color}" stroke-width="${width}" marker-end="${marker}" />`;
+        svg += `<rect x="${midX - 95}" y="${y + (st.yOff < 0 ? -36 : 16)}" width="190" height="22" fill="var(--background)" opacity="0.92" />`;
+        svg += `<text x="${midX}" y="${y + (st.yOff < 0 ? -21 : 31)}" text-anchor="middle" font-size="11" font-weight="${isCurrent ? '800' : '600'}" fill="${color}">${st.num}: ${st.label}</text>`;
+      });
+
+      // Draw actors (ovals)
+      c.actors.forEach(function (act, idx) {
+        const active = idx === step.from || idx === step.to;
+        svg += `<ellipse cx="${act.x}" cy="${act.y}" rx="64" ry="34" fill="${active ? 'var(--primary-container)' : 'var(--surface-container-low)'}" stroke="${active ? 'var(--primary)' : 'var(--outline)'}" stroke-width="${active ? '3' : '1.5'}" />`;
+        svg += `<text x="${act.x}" y="${act.y - 3}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">${act.label}</text>`;
+        svg += `<text x="${act.x}" y="${act.y + 15}" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">${act.sub}</text>`;
+      });
+
+      svg += `</svg>`;
+      stage.innerHTML = svg;
+    }
+
+    const td3Exercises = [
+      {
+        title: `التمرين 01: التبادلات بين المحاسب ورئيس مصلحة المستخدمين والموظف`,
+        body: `
+          <ul>
+            <li><strong>التدفق 1 (المحاسب ← رئيس مصلحة المستخدمين):</strong> طلب كشوف الحضور وساعات العمل الإضافية أو جداول الرواتب للمصادقة.</li>
+            <li><strong>التدفق 2 (رئيس المصلحة ← المحاسب):</strong> إرجاع كشف الحضور/الساعات المصادق عليه أو معطيات العطل والغيابات لحساب الأجر.</li>
+            <li><strong>التدفق 3 (رئيس المصلحة ← الموظف):</strong> قرار إداري (استفسار، ترقية، عطلة، أو إشعار بالتوظيف).</li>
+            <li><strong>التدفق 4 (الموظف ← رئيس المصلحة):</strong> طلب عطلة، مبرر غياب، أو طلب شهادة عمل.</li>
+            <li><strong>التدفق 5 (المحاسب ← الموظف):</strong> كشف الراتب (<bdi dir="ltr">Fiche de paie</bdi>).</li>
+            <li><strong>التدفق 6 (الموظف ← المحاسب):</strong> اعتراض/مراجعة كشف الراتب أو استمارة التعويضات والمصاريف.</li>
+          </ul>`
+      },
+      {
+        title: `التمرين 02: الدائرة المعلوماتية التجارية (من عرض الأسعار إلى الفاتورة)`,
+        body: `
+          <ol>
+            <li><strong>الخطوة 1:</strong> المصلحة التجارية ← الزبون: إرسال قائمة الأسعار (<bdi dir="ltr">Tarifs / Devis</bdi>).</li>
+            <li><strong>الخطوة 2:</strong> الزبون ← المصلحة التجارية: إرسال سند الطلب (<bdi dir="ltr">Bon de commande</bdi>).</li>
+            <li><strong>الخطوة 3 (متزامن):</strong> المصلحة التجارية ← مصلحة المحاسبة ومصلحة التسليم: إرسال سند الطلب المقبول (<bdi dir="ltr">BC accepté</bdi>).</li>
+            <li><strong>الخطوة 4 (متزامن):</strong> مصلحة التسليم ← الزبون ومصلحة المحاسبة: إرسال سند التسليم (<bdi dir="ltr">Bon de livraison</bdi>).</li>
+            <li><strong>الخطوة 5:</strong> مصلحة المحاسبة ← الزبون: إرسال الفاتورة (<bdi dir="ltr">Facture</bdi>).</li>
+          </ol>`
+      },
+      {
+        title: `التمرين 04: مخطط التكوين السنوي للموظفين`,
+        body: `
+          <ol>
+            <li><strong>1:</strong> الإدارة/المالية ← مصلحة الموارد البشرية (<bdi dir="ltr">GRH</bdi>): إشعار بميزانية التكوين.</li>
+            <li><strong>2:</strong> <bdi dir="ltr">GRH</bdi> ← الأقسام المختلفة: طلب إحصاء الاحتياجات التكوينية.</li>
+            <li><strong>3:</strong> الأقسام ← <bdi dir="ltr">GRH</bdi>: قائمة الاحتياجات.</li>
+            <li><strong>4:</strong> <bdi dir="ltr">GRH</bdi> ← كل موظف معني: إعلامه بالملف المطلوب تكوينه.</li>
+            <li><strong>5:</strong> الموظف ← قسمه: إيداع ملف التكوين.</li>
+            <li><strong>6:</strong> القسم (بعد التحقق) ← <bdi dir="ltr">GRH</bdi>: إرسال الملفات المراقبة.</li>
+            <li><strong>7:</strong> <bdi dir="ltr">GRH</bdi> ← الموظفون المعنيون: إرسال الوثائق الرسمية (رخصة غياب، أمر بمهمة <bdi dir="ltr">Ordre de mission</bdi>، ومبرر الدفع).</li>
+          </ol>`
+      },
+      {
+        title: `التمرين 05: التسجيل في المنحة الجامعية`,
+        body: `
+          <ol>
+            <li><strong>1:</strong> الطالب ← مكتب التسجيل: إيداع ملف طلب المنحة.</li>
+            <li><strong>2a [وثيقة ناقصة]:</strong> مكتب التسجيل ← الطالب: إرجاع الملف فوراً للاستكمال.</li>
+            <li><strong>2b [ملف كامل]:</strong> مكتب التسجيل ← مقر الخدمات الجامعية (<bdi dir="ltr">Œuvres universitaires</bdi>): إرسال الملفات المقبولة.</li>
+            <li><strong>3a [وثائق غير مطابقة]:</strong> الخدمات الجامعية ← الطالب: إرسال قائمة الوثائق غير الصالحة لتجديدها.</li>
+            <li><strong>3b:</strong> الطالب ← الخدمات الجامعية: إيداع الوثائق المصححة.</li>
+            <li><strong>4 [ملف مطابق]:</strong> الخدمات الجامعية ← الطالب: إرسال رسالة تأكيد التسجيل في خدمة المنحة.</li>
+          </ol>`
+      },
+      {
+        title: `التمرين 07: الدفع عبر الخزينة العمومية للولاية`,
+        body: `
+          <ol>
+            <li><strong>1:</strong> الإدارة المعنية ← المواطن: تسليم سند الدفع (<bdi dir="ltr">Bon de paiement</bdi> يتضمن اسم الإدارة، السبب، والمبلغ).</li>
+            <li><strong>2:</strong> المواطن ← شباك الاستقبال بالخزينة: تقديم سند الدفع.</li>
+            <li><strong>3:</strong> موظف الاستقبال ← المواطن: إعداد وتسليم وصل دفع من نسختين (<bdi dir="ltr">Reçu en 2 copies</bdi>).</li>
+            <li><strong>4:</strong> المواطن ← أمين الصندوق (<bdi dir="ltr">Caissier</bdi>): تسليم نسختي الوصل + المبلغ المالي.</li>
+            <li><strong>5:</strong> أمين الصندوق ← المواطن: توقيع وتأشير النسختين، الاحتفاظ بواحدة وإرجاع الأخرى للمواطن كإثبات دفع.</li>
+            <li><strong>6:</strong> المواطن ← الإدارة المعنية: تسليم نسخة الوصل المؤشّر كإثبات للدفع.</li>
+          </ol>`
+      }
+    ];
+
+    function renderTD3Drawers() {
+      const container = document.getElementById('td3-drawers-container');
+      if (!container) return;
+      let html = ``;
+      td3Exercises.forEach(function (ex) {
+        html += `<details class="ex-drawer">
+          <summary><span>${ex.title}</span><span class="status-tag">عرض الحل</span></summary>
+          <div class="drawer-content">${ex.body}</div>
+        </details>`;
+      });
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // CHAPTER 3: MERISE MATRIX & CODIFICATION LAB
+    // =========================================================================
+    const meriseCells = {
+      mcd: {
+        title: `المستوى التصوري للبيانات (MCD — Modèle Conceptuel des Données)`,
+        text: `يمثّل البنية الدلالية للبيانات باستقلالية تامة عن التنظيم البشري أو أنظمة إدارة قواعد البيانات (SGBD)، اعتماداً على الكينونات والروابط والتعدديات.`
+      },
+      mct: {
+        title: `المستوى التصوري للمعالجات (MCT — Modèle Conceptuel des Traitements)`,
+        text: `يصف ماذا يفعل النظام دون تحديد "من" أو "كيف": يربط الأحداث المُشغّلة (Événements) بالعمليات عبر التزامن (Synchronisation) وقواعد الإصدار.`
+      },
+      mld: {
+        title: `المستوى المنطقي للبيانات (MLD — Modèle Logique des Données)`,
+        text: `يترجم الـ MCD إلى جداول علائقية (أو ملفات/هرمي/شبكي) بإضافة المفاتيح الأجنبية (#FK) وجداول الربط ليكون قابلاً للتنفيذ في SGBD علائقي.`
+      },
+      mot: {
+        title: `المستوى التنظيمي للمعالجات (MLT / MOT)`,
+        text: `محاكاة تنظيمية للمعالجات تدمج الموارد البشرية والآلات، فتحدّد مناصب العمل، الدوريات الزمنية، وطبيعة المهمة (يدوية، تفاعلية، أو آلية).`
+      },
+      mpd: {
+        title: `المستوى الفيزيائي للبيانات (MPD — Modèle Physique des Données)`,
+        text: `تنفيذ الجداول على القرص الفعلي في SGBD محدد (SQL: CREATE TABLE, أنواع البيانات، الفهارس Index) حسب وتيرة الوصول وسرعة الاستجابة.`
+      },
+      mopt: {
+        title: `المستوى العملي للمعالجات (MOPT — Modèle Opérationnel des Traitements)`,
+        text: `الكتابة البرمجية الفعلية للوحدات والتطبيقات والواجهات والشبكات وفق اللغات وبيئات التطوير المعتمدة.`
+      }
+    };
+
+    function selectMeriseCell(key) {
+      appState.activeMeriseCell = key;
+      const box = document.getElementById('merise-cell-detail');
+      const d = meriseCells[key];
+      if (box && d) {
+        box.innerHTML = `<p class="inset-title">${d.title}</p><p>${d.text}</p>`;
+      }
+      persistState();
+    }
+
+    function updateCodificationPreview() {
+      const yearEl = document.getElementById('code-year');
+      const sexEl = document.getElementById('code-sex');
+      const seqEl = document.getElementById('code-seq');
+      const srvEl = document.getElementById('code-srv');
+      const famEl = document.getElementById('code-fam');
+      const outEl = document.getElementById('codification-output');
+      if (!yearEl || !sexEl || !seqEl || !srvEl || !famEl || !outEl) return;
+
+      let yr = parseInt(yearEl.value, 10);
+      if (isNaN(yr)) yr = 2026;
+      const yr2 = String(yr).slice(-2).padStart(2, '0');
+      const sex = sexEl.value;
+      let seq = parseInt(seqEl.value, 10);
+      if (isNaN(seq) || seq < 1) seq = 1;
+      if (seq > 1500) seq = 1500;
+      const seq4 = String(seq).padStart(4, '0');
+
+      let srv = parseInt(srvEl.value, 10);
+      if (isNaN(srv) || srv < 1) srv = 1;
+      if (srv > 15) srv = 15;
+      const srv2 = String(srv).padStart(2, '0');
+      const fam = famEl.value;
+
+      const matricule = `${yr2}${sex}${seq4}`;
+      outEl.innerHTML = `
+        <p class="inset-title">الترميز المُنشأ لسجل الموظف في ملف <bdi dir="ltr">FEMPL</bdi>:</p>
+        <div class="mld-schema-line">Matricule = <strong>${matricule}</strong> [Année: ${yr2} | Sexe: ${sex} | N° Ordre: ${seq4}] &nbsp;|&nbsp; Code_Service = <strong>${srv2}</strong> &nbsp;|&nbsp; Sit_Fam = <strong>${fam}</strong></div>
+        <p><strong>التعليل:</strong> يتسع الرقم التسلسلي من 4 أرقام (<bdi dir="ltr">0001..9999</bdi>) لـ 1500 موظف بسهولة، كما يكفي رقمان (<bdi dir="ltr">01..15</bdi>) للمصالح الـ 15، بينما يوفر الحرف الواحد (<bdi dir="ltr">C, M, D, V</bdi>) ترميزاً دلالياً مختصراً للحالة العائلية.</p>
+      `;
+    }
+
+    // =========================================================================
+    // CHAPTER 4: CARDINALITY SIMULATOR
+    // =========================================================================
+    const cardPresets = {
+      client_cde: {
+        leftName: `CLIENT`, leftId: `NoClient`, leftAttrs: `Nom, Prénom`,
+        rightName: `COMMANDE`, rightId: `NoCde`, rightAttrs: `DateCde`,
+        verb: `Passer`,
+        leftCard: `0,N`, rightCard: `1,1`,
+        qLeft: `العميل الواحد يُصدر على الأقل 0 طلبية (قد يسجّل دون طلب) وعلى الأكثر عدة طلبيات (N).`,
+        qRight: `الطلبية الواحدة تصدر بالضرورة عن عميل واحد بالضبط (1 على الأقل، 1 على الأكثر).`
+      },
+      cde_pdt: {
+        leftName: `COMMANDE`, leftId: `NoCde`, leftAttrs: `DateCde`,
+        rightName: `PRODUIT`, rightId: `RefPdt`, rightAttrs: `Désignation, Prix`,
+        verb: `Contenir (Qté)`,
+        leftCard: `1,N`, rightCard: `0,N`,
+        qLeft: `الطلبية الواحدة تحتوي على الأقل على منتج واحد (1) وعلى الأكثر عدة منتجات (N).`,
+        qRight: `المنتج الواحد قد لا يُطلب أبداً (0) أو يُطلب في عدة طلبيات (N).`
+      },
+      liv_fac: {
+        leftName: `LIVRAISON`, leftId: `NoBL`, leftAttrs: `Date_Liv`,
+        rightName: `FACTURE`, rightId: `NoFact`, rightAttrs: `Date_Fact, Net`,
+        verb: `Facturer`,
+        leftCard: `1,1`, rightCard: `1,1`,
+        qLeft: `حسب نص CHOLUX: كل تسليم يعطي فاتورة واحدة بالضبط (1,1).`,
+        qRight: `كل فاتورة ترتبط بتسليم واحد بالضبط (1,1).`
+      }
+    };
+
+    let currentPresetKey = 'client_cde';
+
+    function loadCardPreset(key) {
+      currentPresetKey = key;
+      const p = cardPresets[key];
+      if (!p) return;
+
+      ['1', '2', '3'].forEach(function (idx, i) {
+        const keys = ['client_cde', 'cde_pdt', 'liv_fac'];
+        const b = document.getElementById(`card-preset-${idx}`);
+        if (b) b.className = keys[i] === key ? `button button--secondary button--active` : `button button--secondary`;
+      });
+
+      const leftSel = document.getElementById('card-left-select');
+      const rightSel = document.getElementById('card-right-select');
+      const leftNameEl = document.getElementById('card-left-name');
+      const rightNameEl = document.getElementById('card-right-name');
+      if (leftSel) leftSel.value = p.leftCard;
+      if (rightSel) rightSel.value = p.rightCard;
+      if (leftNameEl) leftNameEl.textContent = p.leftName;
+      if (rightNameEl) rightNameEl.textContent = p.rightName;
+
+      renderCardinalityLab();
+    }
+
+    function renderCardinalityLab() {
+      const p = cardPresets[currentPresetKey] || cardPresets.client_cde;
+      const leftSel = document.getElementById('card-left-select');
+      const rightSel = document.getElementById('card-right-select');
+      const cL = leftSel ? leftSel.value : p.leftCard;
+      const cR = rightSel ? rightSel.value : p.rightCard;
+
+      const maxL = cL.split(',')[1];
+      const maxR = cR.split(',')[1];
+      let relType = `1 : 1`;
+      let mldHint = `حالة خاصة (1:1): يمكن الدمج أو وضع مفتاح أجنبي وحيد.`;
+      if (maxL === 'N' && maxR === 'N') {
+        relType = `N : N`;
+        mldHint = `النتيجة في MLD (القاعدة 3): يُنشأ جدول وسط جديد مفتاحه مركّب من المعرّفين (#${p.leftId}, #${p.rightId}).`;
+      } else if (maxL === 'N' && maxR === '1') {
+        relType = `1 : N`;
+        mldHint = `النتيجة في MLD (القاعدة 2): ينتقل المفتاح الأجنبي #${p.leftId} إلى جدول ${p.rightName} (صاحب الطرف 1).`;
+      } else if (maxL === '1' && maxR === 'N') {
+        relType = `1 : N`;
+        mldHint = `النتيجة في MLD (القاعدة 2): ينتقل المفتاح الأجنبي #${p.rightId} إلى جدول ${p.leftName} (صاحب الطرف 1).`;
+      }
+
+      const stage = document.getElementById('card-svg-stage');
+      if (stage) {
+        stage.innerHTML = `<svg viewBox="0 0 740 160" direction="ltr" aria-label="رسم MCD تفاعلي">
+          <rect x="30" y="25" width="190" height="105" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5" />
+          <line x1="30" y1="57" x2="220" y2="57" stroke="var(--primary)" stroke-width="2" />
+          <text x="125" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="var(--primary)">${p.leftName}</text>
+          <text x="45" y="80" font-size="12" font-weight="700" text-decoration="underline" fill="var(--on-surface)">${p.leftId}</text>
+          <text x="45" y="102" font-size="12" fill="var(--on-surface-variant)">${p.leftAttrs}</text>
+
+          <line x1="220" y1="78" x2="305" y2="78" stroke="var(--on-surface)" stroke-width="2" />
+          <text x="255" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="var(--tertiary)">(${cL})</text>
+
+          <rect x="305" y="48" width="130" height="60" rx="28" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+          <text x="370" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-primary-container)">${p.verb}</text>
+
+          <line x1="435" y1="78" x2="520" y2="78" stroke="var(--on-surface)" stroke-width="2" />
+          <text x="485" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="var(--data-2)">(${cR})</text>
+
+          <rect x="520" y="25" width="190" height="105" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5" />
+          <line x1="520" y1="57" x2="710" y2="57" stroke="var(--primary)" stroke-width="2" />
+          <text x="615" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="var(--primary)">${p.rightName}</text>
+          <text x="535" y="80" font-size="12" font-weight="700" text-decoration="underline" fill="var(--on-surface)">${p.rightId}</text>
+          <text x="535" y="102" font-size="12" fill="var(--on-surface-variant)">${p.rightAttrs}</text>
+        </svg>`;
+      }
+
+      const exp = document.getElementById('card-explanation');
+      if (exp) {
+        exp.innerHTML = `
+          <p class="inset-title">نوع العلاقة الناتج: <bdi dir="ltr">${relType}</bdi></p>
+          <p><strong>1) القراءة من اليسار إلى اليمين (<bdi dir="ltr">${p.leftName} → ${p.rightName}</bdi>):</strong> التعددية المختارة <bdi dir="ltr">(${cL})</bdi>. (${p.qLeft})</p>
+          <p><strong>2) القراءة من اليمين إلى اليسار (<bdi dir="ltr">${p.rightName} → ${p.leftName}</bdi>):</strong> التعددية المختارة <bdi dir="ltr">(${cR})</bdi>. (${p.qRight})</p>
+          <p><strong>الأثر في <bdi dir="ltr">MLD</bdi>:</strong> <bdi dir="ltr">${mldHint}</bdi></p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER 5: NORMALIZATION LAB (1FN, 2FN, 3FN)
+    // =========================================================================
+    const normCases = {
+      1: {
+        tag: `مثال 1FN`,
+        rawDesc: `الكينونة التالية ليست في <bdi dir="ltr">1FN</bdi> لسببين: لا يوجد معرّف (قد يتشابه اسمان لعميلين)، وخاصية <bdi dir="ltr">Adresse</bdi> مركبة من <bdi dir="ltr">Rue + Ville</bdi> وليست أولية.`,
+        fixDesc: `بعد التصحيح إلى <bdi dir="ltr">1FN</bdi>: أضفنا المعرّف الفريد <u>Code_client</u>، وفككنا العنوان إلى خاصيتين أوليتين: <bdi dir="ltr">Rue</bdi> و <bdi dir="ltr">Ville</bdi>.`,
+        rawSvg: `<svg viewBox="0 0 700 160" direction="ltr">
+          <rect x="240" y="15" width="220" height="125" fill="var(--error-bg)" stroke="var(--error)" stroke-width="2.5" />
+          <line x1="240" y1="48" x2="460" y2="48" stroke="var(--error)" stroke-width="2" />
+          <text x="350" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="var(--error)">CLIENT (غير نظامي - بدون مفتاح)</text>
+          <text x="258" y="74" font-size="13" fill="var(--on-surface)">Nom (ليس فريداً)</text>
+          <text x="258" y="98" font-size="13" fill="var(--on-surface)">Prénom</text>
+          <text x="258" y="122" font-size="13" font-weight="700" fill="var(--error)">Adresse (مركبة: Rue + Ville)</text>
+        </svg>`,
+        fixSvg: `<svg viewBox="0 0 700 170" direction="ltr">
+          <rect x="240" y="10" width="220" height="145" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="2.5" />
+          <line x1="240" y1="42" x2="460" y2="42" stroke="var(--positive)" stroke-width="2" />
+          <text x="350" y="31" text-anchor="middle" font-size="14" font-weight="800" fill="var(--positive)">CLIENT (1FN Validé)</text>
+          <text x="258" y="66" font-size="13" font-weight="800" text-decoration="underline" fill="var(--primary)">Code_client</text>
+          <text x="258" y="88" font-size="13" fill="var(--on-surface)">Nom</text>
+          <text x="258" y="110" font-size="13" fill="var(--on-surface)">Prénom</text>
+          <text x="258" y="132" font-size="13" fill="var(--positive)">Rue, Ville (خصائص أولية)</text>
+        </svg>`
+      },
+      2: {
+        tag: `مثال 2FN`,
+        rawDesc: `المفتاح مركب (<bdi dir="ltr">N° cde + réf</bdi>). لكن الخاصية <bdi dir="ltr">Désignation</bdi> تعتمد فقط على <bdi dir="ltr">réf</bdi> (<bdi dir="ltr">réf → Désignation</bdi>) وليس على كامل المفتاح، لذا ينتهك <bdi dir="ltr">2FN</bdi>.`,
+        fixDesc: `بعد التصحيح إلى <bdi dir="ltr">2FN</bdi>: نفصل <bdi dir="ltr">Produit(<u>réf</u>, Désignation)</bdi> عن <bdi dir="ltr">Commande(<u>N° cde</u>)</bdi>، وتبقى <bdi dir="ltr">Qté</bdi> داخل الرابط <bdi dir="ltr">Commander</bdi> لأنها تعتمد على <bdi dir="ltr">N° cde + réf</bdi> معاً.`,
+        rawSvg: `<svg viewBox="0 0 700 160" direction="ltr">
+          <rect x="210" y="15" width="280" height="130" fill="var(--error-bg)" stroke="var(--error)" stroke-width="2.5" />
+          <line x1="210" y1="48" x2="490" y2="48" stroke="var(--error)" stroke-width="2" />
+          <text x="350" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="var(--error)">LIGNE_CDE (انتهاك 2FN)</text>
+          <text x="228" y="74" font-size="13" font-weight="800" text-decoration="underline" fill="var(--on-surface)">N° cde + réf</text>
+          <text x="228" y="98" font-size="13" font-weight="700" fill="var(--error)">Désignation (تعتمد على réf فقط!)</text>
+          <text x="228" y="122" font-size="13" fill="var(--on-surface)">Qté</text>
+        </svg>`,
+        fixSvg: `<svg viewBox="0 0 700 160" direction="ltr">
+          <rect x="30" y="25" width="165" height="105" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="2.5" />
+          <line x1="30" y1="57" x2="195" y2="57" stroke="var(--positive)" stroke-width="2" />
+          <text x="112" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="var(--positive)">COMMANDE</text>
+          <text x="45" y="82" font-size="12" font-weight="800" text-decoration="underline">N° cde</text>
+
+          <line x1="195" y1="78" x2="275" y2="78" stroke="var(--on-surface)" stroke-width="2" />
+          <text x="235" y="68" text-anchor="middle" font-size="12" font-weight="700">(1,N)</text>
+
+          <rect x="275" y="48" width="150" height="60" rx="26" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+          <text x="350" y="74" text-anchor="middle" font-size="12" font-weight="800">Commander</text>
+          <text x="350" y="92" text-anchor="middle" font-size="11" fill="var(--tertiary)">Qté</text>
+
+          <line x1="425" y1="78" x2="505" y2="78" stroke="var(--on-surface)" stroke-width="2" />
+          <text x="465" y="68" text-anchor="middle" font-size="12" font-weight="700">(0,N)</text>
+
+          <rect x="505" y="25" width="165" height="105" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="2.5" />
+          <line x1="505" y1="57" x2="670" y2="57" stroke="var(--positive)" stroke-width="2" />
+          <text x="587" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="var(--positive)">PRODUIT</text>
+          <text x="520" y="82" font-size="12" font-weight="800" text-decoration="underline">réf</text>
+          <text x="520" y="104" font-size="12">Désignation</text>
+        </svg>`
+      },
+      3: {
+        tag: `مثال 3FN`,
+        rawDesc: `الكينونة <bdi dir="ltr">CLIENT</bdi> في <bdi dir="ltr">2FN</bdi> لكنها ليست في <bdi dir="ltr">3FN</bdi> بسبب التعدّي الوظيفي (<bdi dir="ltr">Transitivité</bdi>): <bdi dir="ltr">Code-client → Code-catégorie → Nom-catégorie</bdi>.`,
+        fixDesc: `بعد التصحيح إلى <bdi dir="ltr">3FN</bdi>: نُخرج كينونة مستقلة <bdi dir="ltr">CATÉGORIE(<u>Code-catégorie</u>, Nom-catégorie)</bdi> ونربطها بـ <bdi dir="ltr">CLIENT</bdi> عبر الرابط <bdi dir="ltr">Appartenir</bdi>.`,
+        rawSvg: `<svg viewBox="0 0 700 165" direction="ltr">
+          <rect x="200" y="15" width="300" height="135" fill="var(--error-bg)" stroke="var(--error)" stroke-width="2.5" />
+          <line x1="200" y1="48" x2="500" y2="48" stroke="var(--error)" stroke-width="2" />
+          <text x="350" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="var(--error)">CLIENT (تبعية عابرة — انتهاك 3FN)</text>
+          <text x="218" y="72" font-size="12" font-weight="800" text-decoration="underline">Code-client</text>
+          <text x="218" y="94" font-size="12">Nom, Rue, Ville</text>
+          <text x="218" y="116" font-size="12" font-weight="700" fill="var(--data-2)">Code-catégorie</text>
+          <text x="218" y="138" font-size="12" font-weight="700" fill="var(--error)">Nom-catégorie (يتبع Code-catégorie!)</text>
+        </svg>`,
+        fixSvg: `<svg viewBox="0 0 700 160" direction="ltr">
+          <rect x="35" y="25" width="185" height="105" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="2.5" />
+          <line x1="35" y1="57" x2="220" y2="57" stroke="var(--positive)" stroke-width="2" />
+          <text x="127" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="var(--positive)">CLIENT (3FN)</text>
+          <text x="50" y="80" font-size="12" font-weight="800" text-decoration="underline">Code-client</text>
+          <text x="50" y="102" font-size="12">Nom, Rue, Ville</text>
+
+          <line x1="220" y1="78" x2="290" y2="78" stroke="var(--on-surface)" stroke-width="2" />
+          <text x="255" y="68" text-anchor="middle" font-size="12" font-weight="700">(1,1)</text>
+
+          <rect x="290" y="48" width="120" height="60" rx="26" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+          <text x="350" y="83" text-anchor="middle" font-size="12" font-weight="800">Appartenir</text>
+
+          <line x1="410" y1="78" x2="480" y2="78" stroke="var(--on-surface)" stroke-width="2" />
+          <text x="445" y="68" text-anchor="middle" font-size="12" font-weight="700">(1,N)</text>
+
+          <rect x="480" y="25" width="185" height="105" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="2.5" />
+          <line x1="480" y1="57" x2="665" y2="57" stroke="var(--positive)" stroke-width="2" />
+          <text x="572" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="var(--positive)">CATÉGORIE (3FN)</text>
+          <text x="495" y="80" font-size="12" font-weight="800" text-decoration="underline">Code-catégorie</text>
+          <text x="495" y="102" font-size="12">Nom-catégorie</text>
+        </svg>`
+      }
+    };
+
+    function selectNormCase(num, preserveFix) {
+      appState.activeNormCase = num;
+      if (!preserveFix) appState.showNormFix = false;
+      [1, 2, 3].forEach(function (i) {
+        const b = document.getElementById(`norm-btn-${i}`);
+        if (b) b.className = i === num ? `button button--secondary button--active` : `button button--secondary`;
+      });
+      renderNormLab();
+      if (!preserveFix) persistState();
+    }
+
+    function toggleNormFix() {
+      appState.showNormFix = !appState.showNormFix;
+      renderNormLab();
+      persistState();
+    }
+
+    function renderNormLab() {
+      const c = normCases[appState.activeNormCase] || normCases[1];
+      const tag = document.getElementById('norm-stage-tag');
+      if (tag) tag.textContent = c.tag;
+
+      const btn = document.getElementById('norm-toggle-fix');
+      if (btn) btn.textContent = appState.showNormFix ? `العودة إلى النموذج الخام (Brut)` : `عرض النموذج بعد التصحيح (Validé)`;
+
+      const stage = document.getElementById('norm-svg-stage');
+      if (stage) stage.innerHTML = appState.showNormFix ? c.fixSvg : c.rawSvg;
+
+      const exp = document.getElementById('norm-explanation');
+      if (exp) {
+        exp.className = appState.showNormFix ? `inset inset--positive` : `inset inset--error`;
+        exp.innerHTML = `<p class="inset-title">${appState.showNormFix ? 'بعد التصحيح' : 'قبل التصحيح (النموذج الخام)'}</p><p>${appState.showNormFix ? c.fixDesc : c.rawDesc}</p>`;
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER 6: MCD -> MLD TRANSFORMER
+    // =========================================================================
+    function selectMldStep(step) {
+      appState.activeMldStep = step;
+      [1, 2, 3].forEach(function (i) {
+        const b = document.getElementById(`mld-btn-${i}`);
+        if (b) b.className = i === step ? `button button--secondary button--active` : `button button--secondary`;
+      });
+      renderMldLab();
+      persistState();
+    }
+
+    function renderMldLab() {
+      const step = appState.activeMldStep;
+      const tag = document.getElementById('mld-step-tag');
+      if (tag) tag.textContent = `القاعدة ${step} / 3`;
+
+      const stage = document.getElementById('mld-svg-stage');
+      if (stage) {
+        stage.innerHTML = `<svg viewBox="0 0 740 155" direction="ltr" aria-label="MCD إدارة الطلبيات">
+          <rect x="15" y="25" width="140" height="100" fill="${step >= 1 ? 'var(--primary-container)' : 'var(--background)'}" stroke="var(--primary)" stroke-width="2" />
+          <line x1="15" y1="54" x2="155" y2="54" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="85" y="44" text-anchor="middle" font-size="13" font-weight="800">Client</text>
+          <text x="25" y="75" font-size="11" font-weight="700" text-decoration="underline">NoClient</text>
+          <text x="25" y="95" font-size="11">Nom, Prénom</text>
+
+          <line x1="155" y1="75" x2="210" y2="75" stroke="${step === 2 ? 'var(--data-2)' : 'var(--on-surface)'}" stroke-width="${step === 2 ? '3' : '1.5'}" />
+          <text x="182" y="65" text-anchor="middle" font-size="11" font-weight="800">(0,N)</text>
+          <rect x="210" y="50" width="75" height="50" rx="22" fill="${step === 2 ? 'var(--warning-bg)' : 'var(--surface-container-low)'}" stroke="${step === 2 ? 'var(--data-2)' : 'var(--outline)'}" stroke-width="2" />
+          <text x="247" y="79" text-anchor="middle" font-size="11" font-weight="800">Passer</text>
+          <line x1="285" y1="75" x2="340" y2="75" stroke="${step === 2 ? 'var(--data-2)' : 'var(--on-surface)'}" stroke-width="${step === 2 ? '3' : '1.5'}" />
+          <text x="312" y="65" text-anchor="middle" font-size="11" font-weight="800">(1,1)</text>
+
+          <rect x="340" y="25" width="130" height="100" fill="${step >= 1 ? 'var(--primary-container)' : 'var(--background)'}" stroke="var(--primary)" stroke-width="2" />
+          <line x1="340" y1="54" x2="470" y2="54" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="405" y="44" text-anchor="middle" font-size="13" font-weight="800">Commande</text>
+          <text x="350" y="75" font-size="11" font-weight="700" text-decoration="underline">NoCde</text>
+          <text x="350" y="95" font-size="11">DateCde</text>
+
+          <line x1="470" y1="75" x2="515" y2="75" stroke="${step === 3 ? 'var(--tertiary)' : 'var(--on-surface)'}" stroke-width="${step === 3 ? '3' : '1.5'}" />
+          <text x="492" y="65" text-anchor="middle" font-size="11" font-weight="800">(1,N)</text>
+          <rect x="515" y="48" width="75" height="54" rx="22" fill="${step === 3 ? 'var(--positive-bg)' : 'var(--surface-container-low)'}" stroke="${step === 3 ? 'var(--positive)' : 'var(--outline)'}" stroke-width="2" />
+          <text x="552" y="72" text-anchor="middle" font-size="11" font-weight="800">Ligne</text>
+          <text x="552" y="88" text-anchor="middle" font-size="10">Qté</text>
+          <line x1="590" y1="75" x2="625" y2="75" stroke="${step === 3 ? 'var(--tertiary)' : 'var(--on-surface)'}" stroke-width="${step === 3 ? '3' : '1.5'}" />
+          <text x="607" y="65" text-anchor="middle" font-size="11" font-weight="800">(0,N)</text>
+
+          <rect x="625" y="25" width="105" height="100" fill="${step >= 1 ? 'var(--primary-container)' : 'var(--background)'}" stroke="var(--primary)" stroke-width="2" />
+          <line x1="625" y1="54" x2="730" y2="54" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="677" y="44" text-anchor="middle" font-size="13" font-weight="800">Produit</text>
+          <text x="633" y="75" font-size="11" font-weight="700" text-decoration="underline">RefPdt</text>
+          <text x="633" y="95" font-size="10">Désign., Prix</text>
+        </svg>`;
+      }
+
+      const out = document.getElementById('mld-tables-output');
+      const exp = document.getElementById('mld-explanation');
+      if (!out || !exp) return;
+
+      let tablesHtml = `
+        <div class="mld-schema-line"><span class="pk">Client</span> (<span class="pk">NoClient</span>, Nom, Prénom)</div>
+        <div class="mld-schema-line"><span class="pk">Commande</span> (<span class="pk">NoCde</span>, DateCde${step >= 2 ? `, <span class="fk">#NoClient</span>` : ``})</div>
+        <div class="mld-schema-line"><span class="pk">Produit</span> (<span class="pk">RefPdt</span>, Désignation, Prix)</div>
+      `;
+      if (step >= 3) {
+        tablesHtml += `<div class="mld-schema-line"><span class="pk">Ligne</span> (<span class="pk fk">#NoCde</span>, <span class="pk fk">#RefPdt</span>, Qté)</div>`;
+      }
+      out.innerHTML = tablesHtml;
+
+      if (step === 1) {
+        exp.innerHTML = `<p class="inset-title">تطبيق القاعدة 1 (الكينونات → جداول)</p><p>تحولت الكينونات الثلاث (<bdi dir="ltr">Client, Commande, Produit</bdi>) إلى ثلاثة جداول علائقية مستقلة، وأصبحت معرّفاتها مفاتيح أساسية (<bdi dir="ltr">PK</bdi>).</p>`;
+      } else if (step === 2) {
+        exp.innerHTML = `<p class="inset-title">تطبيق القاعدة 2 (رابط 1:N ← مفتاح أجنبي)</p><p>في الرابط <bdi dir="ltr">Passer</bdi> التعددية <bdi dir="ltr">(1,1)</bdi> موجودة في جهة <bdi dir="ltr">Commande</bdi>؛ لذلك يهاجر معرّف <bdi dir="ltr">Client</bdi> ليصبح مفتاحاً أجنبياً <bdi dir="ltr">#NoClient</bdi> داخل جدول <bdi dir="ltr">Commande</bdi>.</p>`;
+      } else {
+        exp.innerHTML = `<p class="inset-title">تطبيق القاعدة 3 (رابط N:N ← جدول ربط جديد)</p><p>في الرابط <bdi dir="ltr">Ligne</bdi> كلا الطرفين يحملان <bdi dir="ltr">N</bdi>، فينتج جدول جديد <bdi dir="ltr">Ligne</bdi> مفتاحه الأساسي مركب من (<bdi dir="ltr">#NoCde, #RefPdt</bdi>) مع إضافة خاصية الرابط <bdi dir="ltr">Qté</bdi>.</p>`;
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER 7: MCT & MOT INTERACTIVE EXPLORER
+    // =========================================================================
+    function selectProcMode(mode) {
+      appState.activeProcMode = mode;
+      const bMct = document.getElementById('proc-btn-mct');
+      const bMot = document.getElementById('proc-btn-mot');
+      if (bMct) bMct.className = mode === 'mct' ? `button button--secondary button--active` : `button button--secondary`;
+      if (bMot) bMot.className = mode === 'mot' ? `button button--secondary button--active` : `button button--secondary`;
+      renderProcStage();
+      persistState();
+    }
+
+    function renderProcStage() {
+      const stage = document.getElementById('proc-stage');
+      if (!stage) return;
+
+      if (appState.activeProcMode === 'mct') {
+        stage.innerHTML = `
+          <div class="diagram-stage">
+            <svg viewBox="0 0 720 265" direction="ltr" aria-label="نموذج MCT لمعالجة طلب التبرير أو الطلبية">
+              <ellipse cx="360" cy="30" rx="115" ry="22" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <text x="360" y="34" text-anchor="middle" font-size="12" font-weight="800">Événement: Demande reçue</text>
+
+              <line x1="360" y1="52" x2="360" y2="72" stroke="var(--on-surface)" stroke-width="2" />
+              <polygon points="335,72 385,72 360,96" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="360" y="86" text-anchor="middle" font-size="11" font-weight="800">Sync</text>
+
+              <rect x="210" y="102" width="300" height="72" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5" />
+              <line x1="210" y1="128" x2="510" y2="128" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="360" y="119" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)">Opération: Vérification &amp; Décision</text>
+              <text x="360" y="146" text-anchor="middle" font-size="11">فحص الوثائق / التحقق من الشروط دون انقطاع</text>
+              <line x1="210" y1="156" x2="510" y2="156" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="285" y="169" text-anchor="middle" font-size="11" font-weight="700" fill="var(--positive)">OK (مطابق)</text>
+              <text x="435" y="169" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">KO (مرفوض)</text>
+
+              <line x1="285" y1="174" x2="200" y2="205" stroke="var(--positive)" stroke-width="2" />
+              <line x1="435" y1="174" x2="520" y2="205" stroke="var(--error)" stroke-width="2" />
+
+              <ellipse cx="180" cy="228" rx="120" ry="22" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="2" />
+              <text x="180" y="232" text-anchor="middle" font-size="11" font-weight="800" fill="var(--positive)">وثيقة مصادق عليها</text>
+
+              <ellipse cx="540" cy="228" rx="120" ry="22" fill="var(--error-bg)" stroke="var(--error)" stroke-width="2" />
+              <text x="540" y="232" text-anchor="middle" font-size="11" font-weight="800" fill="var(--error)">إشعار بالرفض وإرجاع الملف</text>
+            </svg>
+          </div>
+          <div class="inset">
+            <p class="inset-title">خصائص المستوى التصوري <bdi dir="ltr">MCT</bdi></p>
+            <p>يركّز <bdi dir="ltr">MCT</bdi> على قواعد التسيير فقط: الحدث الذي يطلق العملية، شرط التزامن، الأفعال غير القابلة للتجزئة داخل العملية، وقواعد الإصدار (<bdi dir="ltr">OK / KO</bdi>) دون ذكر الموظفين أو التوقيت.</p>
+          </div>`;
+      } else {
+        stage.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الزمن / الدورية <bdi dir="ltr">(Temps)</bdi></th>
+                  <th>العملية الإجرائية <bdi dir="ltr">(Tâche / Procédure)</bdi></th>
+                  <th>الطبيعة <bdi dir="ltr">(Nature)</bdi></th>
+                  <th>منصب العمل <bdi dir="ltr">(Poste de travail)</bdi></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>فور الوصول <bdi dir="ltr">(&lt; 48h)</bdi></td>
+                  <td>استلام وفحص الوثائق الطبية واستعمال الزمن</td>
+                  <td><span class="status-tag">تفاعلية (انسان + حاسوب)</span></td>
+                  <td>أمانة القسم (<bdi dir="ltr">Secrétariat</bdi>)</td>
+                </tr>
+                <tr>
+                  <td>نهاية اليوم <bdi dir="ltr">(Quotidien)</bdi></td>
+                  <td>المصادقة النهائية وتوقيع مبرر الغياب</td>
+                  <td><span class="status-tag status-tag--warning">يدوية (Manuelle)</span></td>
+                  <td>رئيس القسم (<bdi dir="ltr">Chef de Dép.</bdi>)</td>
+                </tr>
+                <tr>
+                  <td>فوري عند التسليم</td>
+                  <td>تسجيل حالة التبرير آلياً في قاعدة البيانات</td>
+                  <td><span class="status-tag status-tag--positive">آلية (Automatique)</span></td>
+                  <td>الخادم / النظام (<bdi dir="ltr">Système SI</bdi>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="inset">
+            <p class="inset-title">خصائص المستوى التنظيمي <bdi dir="ltr">MOT / MLT</bdi></p>
+            <p>يحوّل <bdi dir="ltr">MOT</bdi> كل عملية تصورية إلى إجراءات ملموسة توزَّع حسب <strong>الزمن</strong>، <strong>منصب العمل المسؤول</strong>، و<strong>درجة الأتمتة</strong> (يدوية، تفاعلية، أو آلية بالكامل).</p>
+          </div>`;
+      }
+    }
+
+    // =========================================================================
+    // CHAPTER 8: BILINGUAL SELF-CHECK QUIZ
+    // =========================================================================
+    const quizData = [
+      {
+        q: `1. في المقاربة النسقية للمؤسسة، أي نظام فرعي يتولى جمع المعلومات وتخزينها ومعالجتها وبثّها؟`,
+        opts: [
+          `نظام القيادة (Système de Décision — SD)`,
+          `نظام المعلومات (Système d'Information — SI)`,
+          `النظام التشغيلي (Système Opérant — SO)`
+        ],
+        ans: 1,
+        exp: `نظام المعلومات (SI) يقوم بأربع وظائف: Collecter, Mémoriser, Traiter, Transmettre.`
+      },
+      {
+        q: `2. في التمرين 01 من Fiche TD N°2، كم يبلغ العدد الإجمالي للأفراد العاملين في شركة RIVAL؟`,
+        opts: [`48 شخصاً`, `53 شخصاً`, `50 شخصاً`],
+        ans: 1,
+        exp: `الإدارة (2) + المصلحة التجارية (12) + المصلحة الإدارية (9) + المصلحة التقنية (30) = 53 شخصاً.`
+      },
+      {
+        q: `3. حسب قواعد بناء مخطط التدفق (DFD)، كيف نتعامل مع تدفق مالي (دفع نقدي) أو مادي (بضاعة)؟`,
+        opts: [
+          `نرسمه دائماً كسهم مستقل حتى بدون وثيقة`,
+          `نُهمله ما لم يكن مرفقاً بوثيقة تبرره (مثل وصل دفع أو سند تسليم)`,
+          `نضعه داخل شكل بيضوي كفاعل خارجي`
+        ],
+        ans: 1,
+        exp: `القاعدة 1 تنص على أن تدفقات السلع والأموال تُهمل في DFD ما لم ترتبط بوثيقة معلوماتية مبررة لها.`
+      },
+      {
+        q: `4. في منهجية MERISE، ما النموذج الذي يعتمد على خيارات التسيير (Choix de gestion) في محور البيانات؟`,
+        opts: [`MCD`, `MLD`, `MPD`],
+        ans: 0,
+        exp: `المستوى التصوري (MCD و MCT) يتحدد بخيارات التسيير، بينما MLD بخيارات التنظيم، و MPD بالخيارات التقنية.`
+      },
+      {
+        q: `5. كينونة CLIENT تحتوي على الخاصية المركبة Adresse (Rue + Ville) ولا تملك مفتاحاً. أي صيغة نظامية تنتهكها؟`,
+        opts: [`1FN`, `2FN`, `3FN`],
+        ans: 0,
+        exp: `تنتهك الصيغة النظامية الأولى (1FN) التي تشترط وجود معرّف وأن تكون جميع الخصائص أولية غير قابلة للتقسيم.`
+      },
+      {
+        q: `6. في كينونة CLIENT(Code-client, Nom, Code-catégorie, Nom-catégorie)، وجود Code-client → Code-catégorie → Nom-catégorie ينتهك:`,
+        opts: [`1FN`, `2FN`, `3FN (التبعية العابرة Transitivité)`],
+        ans: 2,
+        exp: `تنتهك الصيغة الثالثة (3FN) بسبب الاعتمادية غير المباشرة (Transitivité)؛ والحل فصل CATÉGORIE في كينونة مستقلة.`
+      },
+      {
+        q: `7. عند التحويل إلى MLD، كيف يُترجم رابط 1:N بين Client (0,N) و Commande (1,1)؟`,
+        opts: [
+          `إنشاء جدول ثالث جديد باسم Passer`,
+          `إضافة المفتاح الأجنبي #NoClient داخل جدول Commande`,
+          `إضافة المفتاح الأجنبي #NoCde داخل جدول Client`
+        ],
+        ans: 1,
+        exp: `القاعدة 2: يهاجر المفتاح الأجنبي إلى الجدول الموافق للكينونة التي تملك التعددية القصوى 1 (وهنا Commande).`
+      },
+      {
+        q: `8. ما الفرق الرئيسي بين MCT و MOT في نمذجة المعالجات؟`,
+        opts: [
+          `MCT يحدد مناصب العمل والزمن بينما MOT يهملها`,
+          `MOT يضيف منصب العمل، التوقيت، وطبيعة المعالجة (يدوية/تفاعلية/آلية) إلى العمليات التصورية`,
+          `كلاهما نماذج لقاعدة البيانات الفيزيائية`
+        ],
+        ans: 1,
+        exp: `MCT يصف المعالجات تصوريّاً (ماذا؟)، أما MOT / MLT فيضيف التنظيم (من؟ متى؟ وكيف؟).`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = ``;
+      let score = 0;
+
+      quizData.forEach(function (item, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasAnswered = typeof chosen === 'number';
+        if (hasAnswered && chosen === item.ans) score++;
+
+        html += `<div class="quiz-item">
+          <p><strong>${item.q}</strong></p>
+          <div class="quiz-options">`;
+
+        item.opts.forEach(function (opt, oIdx) {
+          let cls = `button button--secondary quiz-opt`;
+          if (hasAnswered) {
+            if (oIdx === item.ans) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        });
+
+        html += `</div>`;
+        if (hasAnswered) {
+          const isRight = chosen === item.ans;
+          html += `<div class="inset ${isRight ? 'inset--positive' : 'inset--error'}">
+            <p class="inset-title">${isRight ? 'إجابة صحيحة' : 'إجابة غير دقيقة'}</p>
+            <p>${item.exp}</p>
+          </div>`;
+        }
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+      const scoreTag = document.getElementById('quiz-score-tag');
+      if (scoreTag) scoreTag.textContent = `النتيجة: ${score} / ${quizData.length}`;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', async function () {
+      await loadSavedState();
+      applyFrenchToggle();
+      renderProgress();
+      selectSubsystem(appState.activeSubsystem);
+      renderTD1Ex2();
+      selectRivalNode('dir');
+      loadDfdCase(appState.activeDfdCase, true);
+      renderTD3Drawers();
+      selectMeriseCell(appState.activeMeriseCell);
+      updateCodificationPreview();
+      loadCardPreset('client_cde');
+      selectNormCase(appState.activeNormCase, true);
+      selectMldStep(appState.activeMldStep);
+      selectProcMode(appState.activeProcMode);
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
